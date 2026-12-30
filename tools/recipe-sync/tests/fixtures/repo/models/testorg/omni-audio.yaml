@@ -1,0 +1,26 @@
+meta:
+  title: "Omni Audio Test"
+  slug: "omni-audio-test"
+  provider: "TestOrg"
+  description: "synthetic fixture: the rules must exclude the omni task"
+  difficulty: beginner
+  tasks:
+    - omni
+
+model:
+  model_id: "TestOrg/Omni-Audio-Test"
+  min_vllm_version: "0.17.0"
+  architecture: dense
+  parameter_count: "1B"
+  active_parameters: "1B"
+  context_length: 8192
+  base_args: []
+  base_env: {}
+
+features: {}
+
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 4
+    description: "BF16"

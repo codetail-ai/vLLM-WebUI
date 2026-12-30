@@ -1,0 +1,1112 @@
+# ModelScope mapping cache, maintained by recipe-sync. Keys are HuggingFace repo ids.
+# Missing rows are probed with the same repo id and written back. missing: true means the probe found nothing; it is not rechecked until --refresh.
+# For repos renamed on ModelScope (for example, meta-llama/* is LLM-Research/* there), fill in repo_id by hand and set manual: true.
+# First check that curl https://www.modelscope.cn/api/v1/models/<repo_id> returns 200. Probing never overwrites manual rows.
+entries:
+  AMead10/Llama-3.2-1B-Instruct-AWQ:
+    checked_at: '2026-11-15'
+    missing: true
+  AMead10/Llama-3.2-3B-Instruct-AWQ:
+    checked_at: '2026-11-15'
+    missing: true
+  ByteDance-Seed/Seed-OSS-36B-Instruct:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-0.9B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-3.7B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-32B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-375B-A23B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-7B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/Jais-3-MoVA-36B-A4B:
+    checked_at: '2026-11-15'
+    missing: true
+  IFM/K2-Horizon-0.9B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-0.9B
+  IFM/K2-Horizon-3.7B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-3.7B
+  IFM/K2-Horizon-32B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-32B
+  IFM/K2-Horizon-375B-A23B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-375B-A23B
+  IFM/K2-Horizon-7B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-7B
+  IFM/K2-Horizon-MoVA-36B-A4B:
+    checked_at: '2026-11-15'
+    repo_id: IFM/K2-Horizon-MoVA-36B-A4B
+  Inferact/GLM-5.3-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: Inferact/GLM-5.3-NVFP4
+  Inferact/Muse-Glimmer-30B-NVFP4-W4A4:
+    checked_at: '2026-11-15'
+    repo_id: Inferact/Muse-Glimmer-30B-NVFP4-W4A4
+  Inferact/Qwen3.8-27B-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: Inferact/Qwen3.8-27B-NVFP4
+  JetBrains/Mellum2-12B-A2.5B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: JetBrains/Mellum2-12B-A2.5B-Instruct
+  JetBrains/Mellum2-12B-A2.5B-Thinking:
+    checked_at: '2026-11-15'
+    repo_id: JetBrains/Mellum2-12B-A2.5B-Thinking
+  LiquidAI/LFM2.5-1.2B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-1.2B-Instruct
+  LiquidAI/LFM2.5-1.2B-JP:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-1.2B-JP
+  LiquidAI/LFM2.5-1.2B-JP-202606:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-1.2B-JP-202606
+  LiquidAI/LFM2.5-1.2B-Thinking:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-1.2B-Thinking
+  LiquidAI/LFM2.5-230M:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-230M
+  LiquidAI/LFM2.5-350M:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-350M
+  LiquidAI/LFM2.5-8B-A1B:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-8B-A1B
+  LiquidAI/LFM2.5-VL-1.6B:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-VL-1.6B
+  LiquidAI/LFM2.5-VL-450M:
+    checked_at: '2026-11-15'
+    repo_id: LiquidAI/LFM2.5-VL-450M
+  MiniMaxAI/MiniMax-M2:
+    checked_at: '2026-11-15'
+    missing: true
+  MiniMaxAI/MiniMax-M2.1:
+    checked_at: '2026-11-15'
+    missing: true
+  MiniMaxAI/MiniMax-M2.5:
+    checked_at: '2026-11-15'
+    missing: true
+  MiniMaxAI/MiniMax-M2.7:
+    checked_at: '2026-11-15'
+    missing: true
+  OpenGVLab/InternVL3_5-8B:
+    checked_at: '2026-11-15'
+    repo_id: OpenGVLab/InternVL3_5-8B
+  Qwen/QwQ-32B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/QwQ-32B
+  Qwen/QwQ-32B-AWQ:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/QwQ-32B-AWQ
+  Qwen/Qwen2.5-VL-72B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen2.5-VL-72B-Instruct
+  Qwen/Qwen2.5-VL-72B-Instruct-AWQ:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen2.5-VL-72B-Instruct-AWQ
+  Qwen/Qwen2.5-VL-7B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen2.5-VL-7B-Instruct
+  Qwen/Qwen2.5-VL-7B-Instruct-AWQ:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen2.5-VL-7B-Instruct-AWQ
+  Qwen/Qwen3-1.7B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-1.7B
+  Qwen/Qwen3-14B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-14B
+  Qwen/Qwen3-14B-AWQ:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-14B-AWQ
+  Qwen/Qwen3-14B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-14B-FP8
+  Qwen/Qwen3-235B-A22B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-235B-A22B-FP8
+  Qwen/Qwen3-235B-A22B-Instruct-2507:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-235B-A22B-Instruct-2507
+  Qwen/Qwen3-30B-A3B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-30B-A3B
+  Qwen/Qwen3-32B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-32B
+  Qwen/Qwen3-32B-AWQ:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-32B-AWQ
+  Qwen/Qwen3-32B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-32B-FP8
+  Qwen/Qwen3-4B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-4B
+  Qwen/Qwen3-4B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-4B-FP8
+  Qwen/Qwen3-8B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-8B
+  Qwen/Qwen3-Coder-480B-A35B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-Coder-480B-A35B-Instruct
+  Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8
+  Qwen/Qwen3-Next-80B-A3B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-Next-80B-A3B-Instruct
+  Qwen/Qwen3-Next-80B-A3B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-Next-80B-A3B-Instruct-FP8
+  Qwen/Qwen3-VL-235B-A22B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-VL-235B-A22B-Instruct
+  Qwen/Qwen3-VL-235B-A22B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-VL-235B-A22B-Instruct-FP8
+  Qwen/Qwen3-VL-30B-A3B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3-VL-30B-A3B-Instruct
+  Qwen/Qwen3.5-0.8B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-0.8B
+  Qwen/Qwen3.5-122B-A10B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-122B-A10B
+  Qwen/Qwen3.5-122B-A10B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-122B-A10B-FP8
+  Qwen/Qwen3.5-122B-A10B-GPTQ-Int4:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-122B-A10B-GPTQ-Int4
+  Qwen/Qwen3.5-27B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-27B
+  Qwen/Qwen3.5-27B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-27B-FP8
+  Qwen/Qwen3.5-27B-GPTQ-Int4:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-27B-GPTQ-Int4
+  Qwen/Qwen3.5-2B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-2B
+  Qwen/Qwen3.5-35B-A3B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-35B-A3B
+  Qwen/Qwen3.5-35B-A3B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-35B-A3B-FP8
+  Qwen/Qwen3.5-35B-A3B-GPTQ-Int4:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-35B-A3B-GPTQ-Int4
+  Qwen/Qwen3.5-397B-A17B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-397B-A17B
+  Qwen/Qwen3.5-397B-A17B-GPTQ-Int4:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-397B-A17B-GPTQ-Int4
+  Qwen/Qwen3.5-4B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-4B
+  Qwen/Qwen3.5-9B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.5-9B
+  Qwen/Qwen3.6-27B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.6-27B
+  Qwen/Qwen3.6-27B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.6-27B-FP8
+  Qwen/Qwen3.6-35B-A3B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.6-35B-A3B
+  Qwen/Qwen3.6-35B-A3B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.6-35B-A3B-FP8
+  Qwen/Qwen3.8-27B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.8-27B
+  Qwen/Qwen3.8-27B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3.8-27B-FP8
+  Qwen/Qwen3Guard-Gen-0.6B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3Guard-Gen-0.6B
+  Qwen/Qwen3Guard-Gen-4B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3Guard-Gen-4B
+  Qwen/Qwen3Guard-Gen-8B:
+    checked_at: '2026-11-15'
+    repo_id: Qwen/Qwen3Guard-Gen-8B
+  RedHatAI/DeepSeek-R1-NVFP4-FP8-BLOCK:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/DeepSeek-R1-NVFP4-FP8-BLOCK
+  RedHatAI/DeepSeek-V3.2-NVFP4-FP8-BLOCK:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/DeepSeek-V3.2-NVFP4-FP8-BLOCK
+  RedHatAI/DeepSeek-V4-Flash-NVFP4-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/DeepSeek-V4-Flash-NVFP4-FP8
+  RedHatAI/DeepSeek-V4-Pro-NVFP4-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/DeepSeek-V4-Pro-NVFP4-FP8
+  RedHatAI/GLM-4.6-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-4.6-FP8
+  RedHatAI/GLM-4.6-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-4.6-FP8-dynamic
+  RedHatAI/GLM-4.6-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-4.6-NVFP4
+  RedHatAI/GLM-5.2-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-5.2-FP8
+  RedHatAI/GLM-5.2-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-5.2-NVFP4
+  RedHatAI/GLM-5.2-NVFP4-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/GLM-5.2-NVFP4-FP8
+  RedHatAI/Hy3-NVFP4-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Hy3-NVFP4-FP8
+  RedHatAI/Kimi-K2-Thinking-FP8-Block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Kimi-K2-Thinking-FP8-Block
+  RedHatAI/Kimi-K2.6-FP8-BLOCK:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Kimi-K2.6-FP8-BLOCK
+  RedHatAI/Kimi-K2.6-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Kimi-K2.6-NVFP4
+  RedHatAI/Kimi-K3-FP8-BLOCK:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Kimi-K3-FP8-BLOCK
+  RedHatAI/Kimi-K3-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Kimi-K3-NVFP4
+  RedHatAI/Laguna-XS.2-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Laguna-XS.2-FP8
+  RedHatAI/Laguna-XS.2-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Laguna-XS.2-NVFP4
+  RedHatAI/Llama-3.1-8B-Instruct-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.1-8B-Instruct-FP8-block
+  RedHatAI/Llama-3.1-8B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.1-8B-Instruct-NVFP4
+  RedHatAI/Llama-3.2-1B-Instruct-quantized.w8a8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.2-1B-Instruct-quantized.w8a8
+  RedHatAI/Llama-3.2-3B-Instruct-quantized.w8a8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.2-3B-Instruct-quantized.w8a8
+  RedHatAI/Llama-3.3-70B-Instruct-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.3-70B-Instruct-FP8-block
+  RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic
+  RedHatAI/Llama-3.3-70B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-3.3-70B-Instruct-NVFP4
+  RedHatAI/Llama-4-Scout-17B-16E-Instruct-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-4-Scout-17B-16E-Instruct-FP8-block
+  RedHatAI/Llama-4-Scout-17B-16E-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-4-Scout-17B-16E-Instruct-FP8-dynamic
+  RedHatAI/Llama-4-Scout-17B-16E-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Llama-4-Scout-17B-16E-Instruct-NVFP4
+  RedHatAI/Mellum2-12B-A2.5B-Thinking-FP8-Dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Mellum2-12B-A2.5B-Thinking-FP8-Dynamic
+  RedHatAI/Mellum2-12B-A2.5B-Thinking-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Mellum2-12B-A2.5B-Thinking-NVFP4
+  RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8
+  RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8-dynamic
+  RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8
+  RedHatAI/MiniMax-M2-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  RedHatAI/MiniMax-M2.5-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/MiniMax-M2.5-NVFP4
+  RedHatAI/Ministral-3-14B-Instruct-2512-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Ministral-3-14B-Instruct-2512-FP8-dynamic
+  RedHatAI/Ministral-3-14B-Instruct-2512-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Ministral-3-14B-Instruct-2512-NVFP4
+  RedHatAI/Mistral-Large-3-675B-Instruct-2512-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Mistral-Large-3-675B-Instruct-2512-NVFP4
+  RedHatAI/Mistral-Small-4-119B-2603-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Mistral-Small-4-119B-2603-NVFP4
+  RedHatAI/Muse-Glimmer-30B-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Muse-Glimmer-30B-FP8-block
+  RedHatAI/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  RedHatAI/NVIDIA-Nemotron-Nano-9B-v2-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/NVIDIA-Nemotron-Nano-9B-v2-FP8-dynamic
+  RedHatAI/Phi-4-mini-instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Phi-4-mini-instruct-FP8-dynamic
+  RedHatAI/QwQ-32B-quantized.w8a8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/QwQ-32B-quantized.w8a8
+  RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen2.5-VL-72B-Instruct-FP8-dynamic
+  RedHatAI/Qwen2.5-VL-7B-Instruct-FP8-Dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen2.5-VL-7B-Instruct-FP8-Dynamic
+  RedHatAI/Qwen3-235B-A22B-Instruct-2507-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-235B-A22B-Instruct-2507-NVFP4
+  RedHatAI/Qwen3-32B-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-32B-FP8-block
+  RedHatAI/Qwen3-32B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-32B-FP8-dynamic
+  RedHatAI/Qwen3-32B-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-32B-NVFP4
+  RedHatAI/Qwen3-32B-NVFP4A16:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-32B-NVFP4A16
+  RedHatAI/Qwen3-4B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-4B-FP8-dynamic
+  RedHatAI/Qwen3-Coder-480B-A35B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-Coder-480B-A35B-Instruct-FP8
+  RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8
+  RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8-block
+  RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-Next-80B-A3B-Instruct-FP8-dynamic
+  RedHatAI/Qwen3-Next-80B-A3B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-Next-80B-A3B-Instruct-NVFP4
+  RedHatAI/Qwen3-VL-235B-A22B-Instruct-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-VL-235B-A22B-Instruct-FP8-block
+  RedHatAI/Qwen3-VL-235B-A22B-Instruct-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-VL-235B-A22B-Instruct-FP8-dynamic
+  RedHatAI/Qwen3-VL-235B-A22B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3-VL-235B-A22B-Instruct-NVFP4
+  RedHatAI/Qwen3.5-122B-A10B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-122B-A10B-FP8-dynamic
+  RedHatAI/Qwen3.5-122B-A10B-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-122B-A10B-NVFP4
+  RedHatAI/Qwen3.5-35B-A3B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-35B-A3B-FP8-dynamic
+  RedHatAI/Qwen3.5-397B-A17B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-397B-A17B-FP8-dynamic
+  RedHatAI/Qwen3.5-4B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-4B-FP8-dynamic
+  RedHatAI/Qwen3.5-9B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.5-9B-FP8-dynamic
+  RedHatAI/Qwen3.6-27B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.6-27B-FP8
+  RedHatAI/Qwen3.6-35B-A3B-FP8:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.6-35B-A3B-FP8
+  RedHatAI/Qwen3.6-35B-A3B-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.6-35B-A3B-FP8-dynamic
+  RedHatAI/Qwen3.6-35B-A3B-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.6-35B-A3B-NVFP4
+  RedHatAI/Qwen3.8-27B-INT4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Qwen3.8-27B-INT4
+  RedHatAI/Qwen3.8-27B-MXFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  RedHatAI/Trinity-Large-Thinking-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/Trinity-Large-Thinking-NVFP4
+  RedHatAI/gemma-4-12B-it-FP8-Dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-12B-it-FP8-Dynamic
+  RedHatAI/gemma-4-12B-it-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-12B-it-NVFP4
+  RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic
+  RedHatAI/gemma-4-26B-A4B-it-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-26B-A4B-it-NVFP4
+  RedHatAI/gemma-4-31B-it-FP8-block:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-31B-it-FP8-block
+  RedHatAI/gemma-4-31B-it-FP8-dynamic:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-31B-it-FP8-dynamic
+  RedHatAI/gemma-4-31B-it-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: RedHatAI/gemma-4-31B-it-NVFP4
+  RedHatAI/gemma-4-E2B-it-FP8-dynamic:
+    checked_at: '2026-11-15'
+    missing: true
+  RedHatAI/gemma-4-E4B-it-FP8-dynamic:
+    checked_at: '2026-11-15'
+    missing: true
+  XiaomiMiMo/MiMo-V2-Flash:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2-Flash
+  XiaomiMiMo/MiMo-V2.5:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.5
+  XiaomiMiMo/MiMo-V2.5-Pro:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.5-Pro
+  XiaomiMiMo/MiMo-V2.6-Flash-MOPD:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.6-Flash-MOPD
+  XiaomiMiMo/MiMo-V2.6-Flash-RL:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.6-Flash-RL
+  XiaomiMiMo/MiMo-V2.6-Pro-MOPD:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.6-Pro-MOPD
+  XiaomiMiMo/MiMo-V2.6-Pro-RL:
+    checked_at: '2026-11-15'
+    repo_id: XiaomiMiMo/MiMo-V2.6-Pro-RL
+  arcee-ai/Trinity-Large-Thinking:
+    checked_at: '2026-11-15'
+    repo_id: arcee-ai/Trinity-Large-Thinking
+  arcee-ai/Trinity-Large-Thinking-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: arcee-ai/Trinity-Large-Thinking-NVFP4
+  baidu/ERNIE-4.5-21B-A3B-PT:
+    checked_at: '2026-11-15'
+    repo_id: baidu/ERNIE-4.5-21B-A3B-PT
+  baidu/ERNIE-4.5-300B-A47B-PT:
+    checked_at: '2026-11-15'
+    repo_id: baidu/ERNIE-4.5-300B-A47B-PT
+  baidu/ERNIE-4.5-VL-28B-A3B-PT:
+    checked_at: '2026-11-15'
+    repo_id: baidu/ERNIE-4.5-VL-28B-A3B-PT
+  baidu/ERNIE-4.5-VL-424B-A47B-PT:
+    checked_at: '2026-11-15'
+    repo_id: baidu/ERNIE-4.5-VL-424B-A47B-PT
+  bharatgenai/Param2-17B-A2.4B-Thinking:
+    checked_at: '2026-11-15'
+    repo_id: bharatgenai/Param2-17B-A2.4B-Thinking
+  deepseek-ai/DeepSeek-R1:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-R1
+  deepseek-ai/DeepSeek-R1-0528:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-R1-0528
+  deepseek-ai/DeepSeek-V3:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V3
+  deepseek-ai/DeepSeek-V3-0324:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V3-0324
+  deepseek-ai/DeepSeek-V3.1:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V3.1
+  deepseek-ai/DeepSeek-V3.2:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V3.2
+  deepseek-ai/DeepSeek-V3.2-Exp:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V3.2-Exp
+  deepseek-ai/DeepSeek-V4-Flash:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Flash
+  deepseek-ai/DeepSeek-V4-Flash-0731:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Flash-0731
+  deepseek-ai/DeepSeek-V4-Flash-DSpark:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Flash-DSpark
+  deepseek-ai/DeepSeek-V4-Pro:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Pro
+  deepseek-ai/DeepSeek-V4-Pro-0813:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Pro-0813
+  deepseek-ai/DeepSeek-V4-Pro-DSpark:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4-Pro-DSpark
+  deepseek-ai/DeepSeek-V4.1-Flash:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4.1-Flash
+  deepseek-ai/DeepSeek-V4.1-Flash-1017:
+    checked_at: '2026-11-15'
+    repo_id: deepseek-ai/DeepSeek-V4.1-Flash-1017
+  dots-studio/dots3-note-prev:
+    checked_at: '2026-11-15'
+    repo_id: dots-studio/dots3-note-prev
+  dots-studio/dots3-note-prev-fp8:
+    checked_at: '2026-11-15'
+    repo_id: dots-studio/dots3-note-prev-fp8
+  google/gemma-4-12B-it:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-12B-it
+  google/gemma-4-12B-it-qat-w4a16-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-12B-it-qat-w4a16-ct
+  google/gemma-4-26B-A4B-it:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-26B-A4B-it
+  google/gemma-4-31B-it:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-31B-it
+  google/gemma-4-31B-it-qat-w4a16-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-31B-it-qat-w4a16-ct
+  google/gemma-4-E2B-it:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E2B-it
+  google/gemma-4-E2B-it-qat-mobile-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E2B-it-qat-mobile-ct
+  google/gemma-4-E2B-it-qat-w4a16-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E2B-it-qat-w4a16-ct
+  google/gemma-4-E4B-it:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E4B-it
+  google/gemma-4-E4B-it-qat-mobile-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E4B-it-qat-mobile-ct
+  google/gemma-4-E4B-it-qat-w4a16-ct:
+    checked_at: '2026-11-15'
+    repo_id: google/gemma-4-E4B-it-qat-w4a16-ct
+  gpustack/GLM-5.3-W4A8:
+    checked_at: '2026-11-15'
+    missing: true
+  hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4:
+    checked_at: '2026-11-15'
+    missing: true
+  ibm-granite/granite-3.2-2b-instruct:
+    checked_at: '2026-11-15'
+    repo_id: ibm-granite/granite-3.2-2b-instruct
+  inclusionAI/Ling-2.6-1T:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-2.6-1T
+  inclusionAI/Ling-2.6-flash:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-2.6-flash
+  inclusionAI/Ling-3.0-flash:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-flash
+  inclusionAI/Ling-3.0-flash-fp4:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-flash-fp4
+  inclusionAI/Ling-3.0-flash-fp8:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-flash-fp8
+  inclusionAI/Ling-3.0-flash-int4:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-flash-int4
+  inclusionAI/Ling-3.0-tiny:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-tiny
+  inclusionAI/Ling-3.0-tiny-fp8:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-tiny-fp8
+  inclusionAI/Ling-3.0-tiny-int4:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ling-3.0-tiny-int4
+  inclusionAI/Ring-1T-FP8:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ring-1T-FP8
+  inclusionAI/Ring-2.6-1T:
+    checked_at: '2026-11-15'
+    repo_id: inclusionAI/Ring-2.6-1T
+  internlm/Intern-S1:
+    checked_at: '2026-11-15'
+    missing: true
+  internlm/Intern-S1-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  internlm/Intern-S2-397B:
+    checked_at: '2026-11-15'
+    missing: true
+  internlm/Intern-S2-397B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  internlm/Intern-S2-Preview:
+    checked_at: '2026-11-15'
+    missing: true
+  internlm/Intern-S2-Preview-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  meta-llama/Llama-3.1-8B-Instruct:
+    manual: true
+    repo_id: LLM-Research/Meta-Llama-3.1-8B-Instruct
+  meta-llama/Llama-3.2-1B-Instruct:
+    checked_at: '2026-11-15'
+    missing: true
+  meta-llama/Llama-3.2-3B-Instruct:
+    checked_at: '2026-11-15'
+    missing: true
+  meta-llama/Llama-3.3-70B-Instruct:
+    manual: true
+    repo_id: LLM-Research/Llama-3.3-70B-Instruct
+  meta-llama/Llama-4-Scout-17B-16E-Instruct:
+    manual: true
+    repo_id: LLM-Research/Llama-4-Scout-17B-16E-Instruct
+  meta-models/Muse-Glimmer-30B:
+    checked_at: '2026-11-15'
+    repo_id: meta-models/Muse-Glimmer-30B
+  microsoft/Phi-4-mini-instruct:
+    checked_at: '2026-11-15'
+    repo_id: microsoft/Phi-4-mini-instruct
+  microsoft/Phi-4-mini-reasoning:
+    checked_at: '2026-11-15'
+    repo_id: microsoft/Phi-4-mini-reasoning
+  microsoft/Phi-4-multimodal-instruct:
+    checked_at: '2026-11-15'
+    repo_id: microsoft/Phi-4-multimodal-instruct
+  microsoft/Phi-4-reasoning:
+    checked_at: '2026-11-15'
+    repo_id: microsoft/Phi-4-reasoning
+  mindlab-research/Macaron-V1-Coding-Venti:
+    checked_at: '2026-11-15'
+    repo_id: mindlab-research/Macaron-V1-Coding-Venti
+  mistralai/Ministral-3-14B-Instruct-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-14B-Instruct-2512
+  mistralai/Ministral-3-14B-Instruct-2512-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  mistralai/Ministral-3-14B-Reasoning-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-14B-Reasoning-2512
+  mistralai/Ministral-3-3B-Instruct-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-3B-Instruct-2512
+  mistralai/Ministral-3-3B-Reasoning-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-3B-Reasoning-2512
+  mistralai/Ministral-3-8B-Instruct-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-8B-Instruct-2512
+  mistralai/Ministral-3-8B-Reasoning-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Ministral-3-8B-Reasoning-2512
+  mistralai/Mistral-Large-3-675B-Instruct-2512:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Mistral-Large-3-675B-Instruct-2512
+  mistralai/Mistral-Large-3-675B-Instruct-2512-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Mistral-Large-3-675B-Instruct-2512-NVFP4
+  mistralai/Mistral-Medium-3.5-128B:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Mistral-Medium-3.5-128B
+  mistralai/Mistral-Small-4-119B-2603:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Mistral-Small-4-119B-2603
+  mistralai/Mistral-Small-4-119B-2603-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: mistralai/Mistral-Small-4-119B-2603-NVFP4
+  moonshotai/Kimi-K2-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K2-Instruct
+  moonshotai/Kimi-K2-Thinking:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K2-Thinking
+  moonshotai/Kimi-K2.5:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K2.5
+  moonshotai/Kimi-K2.6:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K2.6
+  moonshotai/Kimi-K2.7-Code:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K2.7-Code
+  moonshotai/Kimi-K3:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-K3
+  moonshotai/Kimi-Linear-48B-A3B-Instruct:
+    checked_at: '2026-11-15'
+    repo_id: moonshotai/Kimi-Linear-48B-A3B-Instruct
+  nvidia/DeepSeek-R1-0528-NVFP4-v2:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/DeepSeek-V3-FP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/DeepSeek-V3.1-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/DeepSeek-V3.2-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/DeepSeek-V4-Flash-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/DeepSeek-V4-Pro-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/GLM-4.7-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/GLM-5-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/GLM-5.1-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/GLM-5.2-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Gemma-4-26B-A4B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Kimi-K2-Thinking-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Kimi-K2.5-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Kimi-K2.6-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-3.1-8B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-3.1-8B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-3.3-70B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-3.3-70B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-4-Scout-17B-16E-Instruct-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Llama-4-Scout-17B-16E-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/MiniMax-M2.5-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/MiniMax-M2.7-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-NVFP4-QAD:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-9B-v2:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-9B-v2-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/NVIDIA-Nemotron-Nano-9B-v2-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3-235B-A22B-Instruct-2507-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3-Coder-480B-A35B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3-Next-80B-A3B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3-VL-235B-A22B-Instruct-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3.5-397B-A17B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3.6-35B-A3B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/Qwen3.8-27B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  nvidia/gemma-4-31B-it-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  openai/gpt-oss-120b:
+    manual: true
+    repo_id: openai-mirror/gpt-oss-120b
+  openai/gpt-oss-20b:
+    manual: true
+    repo_id: openai-mirror/gpt-oss-20b
+  openbmb/MiniCPM-V-4.6:
+    checked_at: '2026-11-15'
+    repo_id: openbmb/MiniCPM-V-4.6
+  openbmb/MiniCPM5-1B:
+    checked_at: '2026-11-15'
+    repo_id: openbmb/MiniCPM5-1B
+  openbmb/MiniCPM5-2B:
+    checked_at: '2026-11-15'
+    repo_id: openbmb/MiniCPM5-2B
+  poolside/Laguna-M.1:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-M.1
+  poolside/Laguna-M.1-FP8:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-M.1-FP8
+  poolside/Laguna-M.1-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-M.1-NVFP4
+  poolside/Laguna-S-2.1:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-S-2.1
+  poolside/Laguna-S-2.1-FP8:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-S-2.1-FP8
+  poolside/Laguna-S-2.1-INT4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-S-2.1-INT4
+  poolside/Laguna-S-2.1-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-S-2.1-NVFP4
+  poolside/Laguna-XS-2.1:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS-2.1
+  poolside/Laguna-XS-2.1-FP8:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS-2.1-FP8
+  poolside/Laguna-XS-2.1-INT4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS-2.1-INT4
+  poolside/Laguna-XS-2.1-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS-2.1-NVFP4
+  poolside/Laguna-XS.2:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS.2
+  poolside/Laguna-XS.2-FP8:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS.2-FP8
+  poolside/Laguna-XS.2-INT4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS.2-INT4
+  poolside/Laguna-XS.2-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: poolside/Laguna-XS.2-NVFP4
+  reflection/Beam-1.0-501B-A23B:
+    checked_at: '2026-11-15'
+    missing: true
+  reflection/Beam-1.0-501B-A23B-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  reflection/Beam-1.0-501B-A23B-NVFP4:
+    checked_at: '2026-11-15'
+    missing: true
+  stepfun-ai/Step-3.5-Flash:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.5-Flash
+  stepfun-ai/Step-3.5-Flash-FP8:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.5-Flash-FP8
+  stepfun-ai/Step-3.5-Flash-INT4:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.5-Flash-INT4
+  stepfun-ai/Step-3.5-Flash-INT8:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.5-Flash-INT8
+  stepfun-ai/Step-3.7-Flash:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.7-Flash
+  stepfun-ai/Step-3.7-Flash-FP8:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.7-Flash-FP8
+  stepfun-ai/Step-3.7-Flash-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-3.7-Flash-NVFP4
+  stepfun-ai/Step-5-Preview:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-5-Preview
+  stepfun-ai/Step-5-Preview-NVFP4:
+    checked_at: '2026-11-15'
+    repo_id: stepfun-ai/Step-5-Preview-NVFP4
+  tencent/Hunyuan-A13B-Instruct:
+    checked_at: '2026-11-15'
+    missing: true
+  tencent/Hunyuan-A13B-Instruct-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  tencent/Hy3:
+    checked_at: '2026-11-15'
+    missing: true
+  tencent/Hy3-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  tencent/Hy3-preview:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-4.5:
+    manual: true
+    repo_id: ZhipuAI/GLM-4.5
+  zai-org/GLM-4.5-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-4.5V:
+    manual: true
+    repo_id: ZhipuAI/GLM-4.5V
+  zai-org/GLM-4.5V-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-4.6:
+    manual: true
+    repo_id: ZhipuAI/GLM-4.6
+  zai-org/GLM-4.6-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-4.6V:
+    manual: true
+    repo_id: ZhipuAI/GLM-4.6V
+  zai-org/GLM-4.6V-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-4.7:
+    manual: true
+    repo_id: ZhipuAI/GLM-4.7
+  zai-org/GLM-4.7-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-5:
+    manual: true
+    repo_id: ZhipuAI/GLM-5
+  zai-org/GLM-5-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-5.1:
+    manual: true
+    repo_id: ZhipuAI/GLM-5.1
+  zai-org/GLM-5.1-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-5.2:
+    manual: true
+    repo_id: ZhipuAI/GLM-5.2
+  zai-org/GLM-5.2-FP8:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-5.3:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-5.3-BF16:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/GLM-GA:
+    checked_at: '2026-11-15'
+    missing: true
+  zai-org/Glyph:
+    manual: true
+    repo_id: ZhipuAI/Glyph

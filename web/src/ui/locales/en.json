@@ -1,0 +1,798 @@
+{
+  "app": {
+    "title": "vLLM WebUI",
+    "subtitle": "Deployment console",
+    "footer": "vLLM WebUI v{{version}} · local instance"
+  },
+  "common": {
+    "retry": "Retry",
+    "loading": {
+      "deploying": "Deploying…",
+      "downloading": "Starting…",
+      "starting": "Starting…",
+      "stopping": "Stopping…",
+      "canceling": "Canceling…",
+      "retrying": "Retrying…",
+      "deleting": "Deleting…"
+    },
+    "unreachable": {
+      "title": "Cannot reach the server",
+      "body": "The console could not load your sign-in status. The backend may be starting up or unavailable.",
+      "retry": "Try again"
+    }
+  },
+  "password": {
+    "show": "Show password",
+    "hide": "Hide password"
+  },
+  "login": {
+    "title": "Sign in to continue",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…"
+  },
+  "setup": {
+    "welcomeTitle": "Welcome to vLLM WebUI",
+    "welcomeSubtitle": "A local-first console for deploying and operating vLLM. To secure this instance, your first step is creating an admin account.",
+    "welcomeCta": "Create admin account",
+    "features": {
+      "deploy": {
+        "title": "Deploy models",
+        "desc": "Launch and configure vLLM engines from recipes."
+      },
+      "monitor": {
+        "title": "Monitor deployments",
+        "desc": "Track health, logs and live throughput."
+      },
+      "benchmark": {
+        "title": "Run benchmarks",
+        "desc": "Measure latency and tokens per second."
+      }
+    },
+    "title": "Create admin account",
+    "subtitle": "First-time setup — this account secures your local instance.",
+    "usernameLabel": "Username",
+    "passwordLabel": "Password",
+    "confirmLabel": "Confirm password",
+    "hint": "Use at least 8 characters. Credentials are stored locally only.",
+    "submit": "Create account",
+    "submitting": "Creating…"
+  },
+  "hardware": {
+    "hostGpu": "{{n}}× {{name}} · {{gb}} GB",
+    "no_gpu": {
+      "short": "No GPU detected",
+      "title": "No GPU detected",
+      "intro": "The console couldn't find an NVIDIA GPU, so compatibility can't be checked. To fix this:",
+      "step1": "Install the NVIDIA driver on the host (check with nvidia-smi).",
+      "step2": "Install the NVIDIA Container Toolkit so Docker can access the GPU.",
+      "step3": "Keep \"gpus: all\" on the webui service in docker-compose.yml, then restart the stack.",
+      "docs": "NVIDIA Container Toolkit install guide"
+    }
+  },
+  "recipes": {
+    "title": "Recipes",
+    "subtitle": "Curated vLLM serving recipes tuned for your hardware",
+    "loading": "Loading recipes…",
+    "error": "Couldn't load recipes.",
+    "empty": "No recipes match the current filters.",
+    "searchPlaceholder": "Search model, provider, or HF id…",
+    "familyAll": "All families",
+    "vramAll": "Any VRAM",
+    "vramOption": "≤ {{gb}} GB",
+    "onlyCompatible": "Only compatible",
+    "gpuChip": "{{n}}× {{name}} · {{gb}} GB detected",
+    "shownCount": "Showing {{from}}–{{to}} of {{total}} recipes",
+    "pagination": {
+      "range": "Page {{page}} of {{pages}} · {{perPage}} per page",
+      "prev": "Previous page",
+      "next": "Next page",
+      "goToPage": "Go to page {{page}}"
+    },
+    "badge": {
+      "compatible": "Compatible",
+      "incompatible": "Incompatible",
+      "vramHint": "Estimated from the weights' VRAM reference; KV cache not included"
+    },
+    "card": {
+      "params": "Params",
+      "quant": "Quant",
+      "minVram": "Min VRAM",
+      "vramValue": "{{gb}} GB",
+      "context": "Context",
+      "expand": "Details",
+      "activeParams": "{{total}} · {{active}} active",
+      "modelscope": "Available on ModelScope",
+      "customTag": "Custom"
+    },
+    "detail": {
+      "close": "Close",
+      "loading": "Loading…",
+      "error": "Couldn't load recipe details.",
+      "arguments": "vLLM arguments",
+      "features": "Optional features",
+      "variants": "Variants",
+      "variant": "Variant",
+      "precision": "Precision",
+      "vram": "Min VRAM",
+      "fits": "Fits",
+      "source": "View official recipe",
+      "deploy": "Deploy",
+      "deleteCustom": "Delete custom model",
+      "sourceCustom": "View model page"
+    },
+    "gated": {
+      "eyebrow": "Gated model",
+      "title": "HuggingFace access token",
+      "body": "{{modelId}} is a gated model. HuggingFace must grant your account access before it can be downloaded.",
+      "step1": "Request access on the model page",
+      "step2": "Create a read token under Settings → Access Tokens",
+      "step3": "Paste the token below",
+      "openModelPage": "Open model page",
+      "tokenLabel": "HF token",
+      "save": "Save token",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "note": "Stored encrypted on this host and used only for downloads."
+    },
+    "tabs": {
+      "recipes": "Recipes",
+      "custom": "Custom"
+    },
+    "registerButton": "Register model",
+    "taskAll": "All tasks",
+    "taskOption": "{{task}} ({{count}})",
+    "task": {
+      "text": "Text",
+      "multimodal": "Multimodal"
+    },
+    "clearFilters": "Clear filters",
+    "customEmpty": "No custom models yet. Register a HuggingFace or ModelScope repo, or a local path.",
+    "deleteCustom": {
+      "eyebrow": "Delete custom model",
+      "title": "Delete {{name}}?",
+      "body": "Removes this entry from the catalog. Files at a local path stay on disk, and downloaded weights are kept.",
+      "nameLabel": "Type {{name}} to confirm",
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "busy": "Deleting…"
+    },
+    "register": {
+      "title": "Register a custom model",
+      "subtitle": "Add a HuggingFace or ModelScope repo, or a local weights directory, that isn't in the recipes.",
+      "source": "Source",
+      "sourceHf": "HuggingFace",
+      "sourceModelscope": "ModelScope",
+      "sourceLocal": "Local path",
+      "repoId": "Repo ID",
+      "repoIdPlaceholder": "owner/name",
+      "revision": "Revision (optional)",
+      "revisionPlaceholder": "main",
+      "localPath": "Local path",
+      "localPathPlaceholder": "/models/my-model",
+      "checkWeights": "Check weights",
+      "check": {
+        "ok": "Weights look complete.",
+        "empty": "No safetensors weights found.",
+        "incomplete": "Missing: {{files}}"
+      },
+      "name": "Display name (optional)",
+      "contextLength": "Context length (optional)",
+      "vramReference": "VRAM reference in GB (optional)",
+      "vramHint": "Weights only, KV cache not included. Leave empty if unknown.",
+      "submit": "Register",
+      "submitting": "Registering…",
+      "cancel": "Cancel",
+      "duplicate": "This model is already in the catalog.",
+      "openExisting": "View it"
+    }
+  },
+  "deploy": {
+    "loading": "Loading…",
+    "notFound": "Couldn't find this recipe or variant.",
+    "back": "Back",
+    "title": "Deploy {{name}}",
+    "cancelDeployment": "Cancel deployment",
+    "resume": "Resume",
+    "startDeployment": "Start deployment",
+    "modelReady": "Model ready.",
+    "success": {
+      "eyebrow": "DEPLOYMENT RUNNING",
+      "headline": "{{model}} is live on port {{port}}",
+      "body": "Chat with it in the Playground to verify output quality, or copy the API credentials below to call it from your own code.",
+      "playground": "Try in Playground",
+      "deployments": "Manage deployments"
+    },
+    "redownload": {
+      "button": "Re-download",
+      "inUse": "Still used by: {{names}}. Stop those deployments first.",
+      "dialog": {
+        "eyebrow": "Re-download model",
+        "title": "Re-download {{model}}?",
+        "body": "This deletes the model files already on disk and downloads a fresh copy. Use this if the downloaded model looks corrupted.",
+        "confirm": "Delete & re-download",
+        "cancel": "Cancel"
+      }
+    },
+    "deleteDownload": {
+      "deleted": "Downloaded weights deleted.",
+      "unregistered": "Local model unregistered.",
+      "button": "Delete weights",
+      "unregister": "Unregister",
+      "eyebrow": "Delete model weights",
+      "title": "Delete {{model}}?",
+      "body": "This permanently removes {{size}} of model files from disk. You can download them again later.",
+      "bodyLocal": "This only unregisters the local path. Files at {{path}} stay on disk.",
+      "typeName": "Type {{name}} to confirm.",
+      "typeNameAria": "Model ID",
+      "confirm": "Delete permanently",
+      "cancel": "Cancel",
+      "inUse": "Still used by: {{names}}. Delete those deployments first."
+    },
+    "recipe": {
+      "label": "RECIPE"
+    },
+    "target": {
+      "label": "TARGET",
+      "gpu": "GPU {{indices}} · {{name}}",
+      "port": "PORT"
+    },
+    "vramCheck": {
+      "passed": "VRAM check passed · {{required}} GB / {{free}} GB free",
+      "failed": "VRAM check failed · needs {{required}} GB · {{free}} GB free"
+    },
+    "maxLenWarning": "Increasing max-model-len grows the KV cache and uses more VRAM.",
+    "maxModelLen": "--max-model-len",
+    "servedModelName": "--served-model-name",
+    "gpuMemoryUtilization": "--gpu-memory-utilization",
+    "extraArgs": "Advanced: custom args",
+    "argFlag": "vLLM flag",
+    "argValue": "flag value",
+    "argFlagPlaceholder": "flag (e.g. --dtype)",
+    "argValuePlaceholder": "value",
+    "addArg": "Add argument",
+    "removeArg": "Remove argument",
+    "managedFlagWarning": "Use the dedicated field for this flag",
+    "duplicateFlagWarning": "Duplicate flag",
+    "image": {
+      "label": "vLLM image",
+      "defaultSuffix": " (default)",
+      "pullSuffix": " · will be pulled",
+      "unlistedSuffix": " (not listed)"
+    },
+    "env": {
+      "label": "Advanced: environment variables",
+      "key": "variable name",
+      "value": "variable value",
+      "keyPlaceholder": "NAME",
+      "valuePlaceholder": "value",
+      "add": "Add variable",
+      "remove": "Remove variable",
+      "invalidKey": "Use uppercase letters, digits and _, not starting with a digit",
+      "reserved": "Set by WebUI; cannot be overridden",
+      "duplicate": "Duplicate variable"
+    },
+    "source": { "label": "MODEL SOURCE", "hf": "HuggingFace", "modelscope": "ModelScope", "start": "Start download",
+      "localDisk": "local disk" },
+    "args": { "label": "VLLM ARGUMENTS" },
+    "steps": {
+      "download": "MODEL DOWNLOAD",
+      "pull": "PULL IMAGE",
+      "start": "START CONTAINER",
+      "health": "HEALTH CHECK",
+      "waiting": "waiting",
+      "inProgress": "in progress",
+      "done": "done"
+    },
+    "download": {
+      "title": "MODEL DOWNLOAD",
+      "files": "FILES",
+      "moreDone": "+ {{n}} more done",
+      "moreQueued": "+ {{n}} more queued",
+      "note": "Canceling keeps finished shards on disk — resume later to continue.",
+      "cancel": "Cancel download",
+      "speed": "{{speed}}/s",
+      "speedEta": "{{speed}}/s · {{eta}} left",
+      "duration": {
+        "hours": "{{h}}h {{m}}m",
+        "minutes": "{{m}}m {{s}}s",
+        "seconds": "{{s}}s"
+      },
+      "retrying": "Connection trouble — retrying (attempt {{attempt}})",
+      "diskMissing": "The model files on disk are missing or incomplete. Re-download the model before deploying.",
+      "diskMissingLocal": "The model files at this local path are missing or incomplete. Restore them before deploying.",
+      "queuePosition": "Queued · #{{n}}",
+      "accessDenied": "The model host refused a test read with the current token. Set a HuggingFace / ModelScope token in Settings → System parameters, or check your access to this repo."
+    },
+    "localPath": {
+      "title": "LOCAL MODEL PATH",
+      "toggleToLocal": "Use a local path instead",
+      "toggleToDownload": "Download instead",
+      "placeholder": "/data/models/qwen3.5-4b/default",
+      "submit": "Validate & use",
+      "validating": "Validating…"
+    },
+    "diskError": {
+      "eyebrow": "DISK SPACE INSUFFICIENT",
+      "headline": "Not enough disk space to download this model",
+      "body": "This model needs about {{needed}} GB; only {{free}} GB is free on this host. Free up space or choose a smaller quantization.",
+      "action": "Choose a different model"
+    },
+    "log": {
+      "title": "CONTAINER LOG",
+      "streaming": "Streaming",
+      "running": "Running",
+      "failed": "Failed",
+      "stopping": "Stopping",
+      "stopped": "Stopped",
+      "empty": "Waiting for container output…",
+      "copy": "Copy",
+      "copied": "Copied",
+      "download": "Download",
+      "resume": "Resume auto-scroll"
+    },
+    "banner": {
+      "eyebrow": "DEPLOYMENT FAILED",
+      "viewLog": "View full log",
+      "retry": "Retry",
+      "retryWithPort": "Retry with a different port",
+      "portPlaceholder": "8101",
+      "retryWithTimeout": "Increase timeout & retry",
+      "timeoutMinutes": "Startup timeout (minutes)",
+      "failureLog": "Failure log",
+      "failureLogAt": "Captured {{time}}",
+      "failureLogEmpty": "No container log was captured for this failure."
+    },
+    "startupTimeout": "Startup timeout (min)",
+    "startupTimeoutPlaceholder": "default",
+    "edit": {
+      "apply": "Apply changes",
+      "noChanges": "No changes yet",
+      "dialog": {
+        "eyebrow": "APPLY CHANGES",
+        "title": "Apply new parameters to {{model}}?",
+        "restartWarning": "The deployment is running. Applying stops the container and rebuilds it with the new parameters, so the service is unavailable until it passes the health check again.",
+        "rebuildNote": "The container is rebuilt with the new parameters.",
+        "unset": "(default)",
+        "confirm": "Apply & restart",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "GPU utilization and deployed services at a glance",
+    "newDeployment": "New deployment",
+    "loading": "Loading deployments…",
+    "error": "Couldn't load deployments.",
+    "empty": {
+      "title": "No deployments running",
+      "body": "Deploy a model to see GPU and service metrics here.",
+      "cta": "Browse recipes"
+    },
+    "gpu": {
+      "name": "GPU {{index}} · {{name}}",
+      "temp": "{{c}}°C",
+      "utilization": "Utilization",
+      "utilizationValue": "{{pct}}%",
+      "vram": "VRAM",
+      "vramValue": "{{used}} / {{total}} GB",
+      "power": "Power",
+      "deployments": "Deployments",
+      "openHistory": "Show GPU {{index}} history"
+    },
+    "summary": {
+      "label": "SERVICES",
+      "running": "{{n}} Running",
+      "stopped": "{{n}} Stopped",
+      "failed": "{{n}} Failed",
+      "totalTps": "Output TPS",
+      "avgTtft": "Avg TTFT"
+    },
+    "section": "Deployed services",
+    "table": {
+      "service": "Service",
+      "status": "Status",
+      "gpu": "GPU",
+      "vram": "VRAM",
+      "port": "Port",
+      "uptime": "Uptime",
+      "gpuValue": "GPU {{indices}}",
+      "vramValue": "{{used}} / {{allocated}} GB",
+      "vramHint": "Measured use / allocated (gpu-memory-utilization × assigned GPUs' total)",
+      "portValue": ":{{port}}",
+      "open": "Open in deployments",
+      "tps": "TPS",
+      "ttft": "TTFT p95",
+      "queue": "Queue",
+      "kv": "KV cache",
+      "queueValue": "{{waiting}} / {{running}}"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "view": "View",
+      "gpus": "GPUs",
+      "vramFullDetail": "VRAM {{used}} / {{total}} GB in use with no deployment on this GPU",
+      "kind": {
+        "deploymentFailed": "Deployment failed",
+        "gpuError": "GPU detection error",
+        "gpuVramFull": "VRAM full"
+      }
+    }
+  },
+  "deployments": {
+    "title": "Deployments",
+    "subtitle": "Manage running vLLM serving containers",
+    "count": "{{n}} deployments",
+    "loading": "Loading deployments…",
+    "error": "Couldn't load deployments.",
+    "empty": {
+      "title": "No deployments yet",
+      "body": "Deploy your first model from the recipe catalog to get started.",
+      "cta": "Browse recipes"
+    },
+    "card": {
+      "repo": "REPO",
+      "image": "IMAGE",
+      "port": "PORT",
+      "stop": "Stop",
+      "start": "Start",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "viewLogs": "View logs",
+      "hideLogs": "Hide logs",
+      "working": "Working…",
+      "metrics": "Metrics",
+      "edit": "Edit parameters",
+      "editRetry": "Edit & retry",
+      "smokePassed": "Smoke test passed · {{latency}} ms",
+      "smokeFailed": "Smoke test failed"
+    },
+    "api": {
+      "title": "API ACCESS",
+      "baseUrl": "BASE URL",
+      "model": "MODEL",
+      "key": "API KEY",
+      "copy": "Copy",
+      "copied": "Copied",
+      "show": "Show key",
+      "hide": "Hide key",
+      "curl": "CURL",
+      "python": "PYTHON",
+      "regenerate": "Regenerate key",
+      "regenerateWarning": "Regenerating the key rebuilds the container, so the service will be briefly unavailable. Clients using the old key will stop working.",
+      "regenerateConfirm": "Regenerate & restart",
+      "cancel": "Cancel",
+      "aria": {
+        "copyBaseUrl": "Copy base URL",
+        "copyKey": "Copy API key",
+        "copyCurl": "Copy curl example",
+        "copyPython": "Copy Python example",
+        "copiedBaseUrl": "Copied base URL",
+        "copiedKey": "Copied API key",
+        "copiedCurl": "Copied curl example",
+        "copiedPython": "Copied Python example"
+      }
+    },
+    "delete": {
+      "eyebrow": "DELETE DEPLOYMENT",
+      "title": "Delete {{modelName}}?",
+      "body": "This stops the running container and permanently removes its configuration, logs, and API key. Model files stay on disk — they're shared with other deployments. This can't be undone.",
+      "detail": "UPTIME {{uptime}} · PORT {{port}}",
+      "detailNoUptime": "PORT {{port}}",
+      "confirm": "Delete deployment",
+      "cancel": "Cancel",
+      "typeName": "This deployment is running. Type {{name}} to confirm.",
+      "typeNameAria": "Deployment name"
+    },
+    "detail": {
+      "back": "Deployments",
+      "loading": "Loading deployment…",
+      "error": "Couldn't load this deployment.",
+      "notFound": {
+        "title": "Deployment not found",
+        "body": "It may have been deleted.",
+        "cta": "Back to deployments"
+      },
+      "tabsLabel": "Deployment sections",
+      "tabs": {
+        "overview": "Overview",
+        "params": "Parameters",
+        "logs": "Logs",
+        "metrics": "Metrics",
+        "api": "API access"
+      },
+      "fields": {
+        "repo": "REPO",
+        "port": "PORT",
+        "gpus": "GPU",
+        "image": "IMAGE",
+        "uptime": "UPTIME",
+        "startupTimeout": "STARTUP TIMEOUT",
+        "smoke": "SMOKE TEST",
+        "modelPath": "MODEL PATH"
+      },
+      "startupTimeoutValue": "{{minutes}} min",
+      "startupTimeoutDefault": "Global default",
+      "modelPathNone": "Not downloaded",
+      "params": {
+        "overrides": "OVERRIDES",
+        "none": "No overrides — recipe defaults apply.",
+        "command": "STARTUP COMMAND",
+        "commandNote": "Arguments passed to {{image}}, rebuilt from the current parameters; the API key is masked. When neither you nor the recipe set --gpu-memory-utilization, the value filled in at startup from free VRAM is listed; if it is missing, vLLM's default applies, the container has not been created yet, or the deployment predates this record and has not been rebuilt.",
+        "commandUnavailable": "The recipe or variant is no longer in the catalog, so the command can't be rebuilt.",
+        "copyAria": "Copy startup command"
+      },
+      "apiNotRunning": "API access is available while the deployment is running.",
+      "rollback": {
+        "body": "The current parameters differ from the last successful run.",
+        "action": "Restore last successful parameters & retry",
+        "eyebrow": "ROLLBACK",
+        "title": "Restore last successful parameters?",
+        "intro": "The deployment will be rebuilt with the last successful values:",
+        "key": "Parameter",
+        "current": "Current",
+        "lastGood": "Last successful",
+        "unset": "(unset)",
+        "confirm": "Restore & retry",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "metrics": {
+    "close": "Close",
+    "loading": "Loading metrics…",
+    "error": "Couldn't load metrics.",
+    "noData": "No data yet",
+    "retentionNote": "Sampled every 15 seconds and kept in memory for 1 hour; history resets when the server restarts. Gaps mean the sample could not be read.",
+    "range": {
+      "label": "Time range",
+      "15m": "15m",
+      "1h": "1h"
+    },
+    "deployment": {
+      "subtitle": "Serving metrics",
+      "throughput": "Tokens per second",
+      "output": "out",
+      "input": "in",
+      "ttft": "Time to first token",
+      "e2e": "End-to-end latency",
+      "requests": "Requests",
+      "running": "running",
+      "waiting": "waiting",
+      "kvCache": "KV cache usage"
+    },
+    "gpu": {
+      "used": "used",
+      "temperature": "Temperature",
+      "power": "Power"
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "subtitle": "Test completions against a running deployment",
+    "pickerLabel": "Deployment",
+    "error": "Couldn't load deployments.",
+    "clear": "Clear conversation",
+    "stopped": "{{name}} has stopped. Clear the conversation or pick another deployment to continue.",
+    "meta": {
+      "lastLatency": "last {{seconds}}s",
+      "tokens": "{{count}} tokens"
+    },
+    "empty": {
+      "title": "No running deployments",
+      "body": "Start a deployment first, then come back to chat with it.",
+      "cta": "Go to Deployments"
+    },
+    "input": {
+      "placeholder": "Send a message… (Shift+Enter for newline)",
+      "send": "Send",
+      "stop": "Stop",
+      "attach": "Attach image",
+      "noVision": "This deployment doesn't accept images",
+      "removeImage": "Remove {{name}}",
+      "imageRejected": {
+        "type": "Only PNG, JPEG or WebP images",
+        "size": "Each image must be 5 MB or smaller",
+        "count": "Up to 3 images per message"
+      }
+    },
+    "chat": {
+      "streaming": "STREAMING · {{speed}} token/s",
+      "ttft": "TTFT {{ms}} ms",
+      "rate": "{{speed}} token/s",
+      "tokens": "{{count}} tokens",
+      "seconds": "{{seconds}}s",
+      "thinking": "Thinking",
+      "thinkingNow": "Thinking…",
+      "thoughtFor": "Thought for {{seconds}}s",
+      "reasoningCutOffContext": "The model ran out of context while thinking and hasn't answered yet. Clear the conversation or shorten the prompt, then try again.",
+      "reasoningCutOff": "The model used every token thinking and hasn't answered yet. Raise Max tokens and send again.",
+      "answerCutOff": "The answer was cut off at the token limit. Raise Max tokens or clear the conversation, then send again.",
+      "interrupted": "INTERRUPTED",
+      "stopped": "STOPPED",
+      "retry": "Retry"
+    },
+    "params": {
+      "systemPrompt": "System prompt",
+      "promptChanged": "System prompt changed. Earlier turns remain in context — clear the conversation for a clean run.",
+      "temperature": "Temperature",
+      "maxTokens": "Max tokens",
+      "parameters": "Parameters",
+      "reset": "Reset defaults",
+      "customize": "Customize",
+      "modelDefault": "Model default",
+      "topP": "Top P",
+      "stream": "Stream output"
+    },
+    "switch": {
+      "title": "Switch deployment?",
+      "body": "Switching to {{name}} clears the current conversation.",
+      "confirm": "Switch and clear",
+      "cancel": "Cancel"
+    }
+  },
+  "nav": {
+    "section": "Manage",
+    "dashboard": "Dashboard",
+    "recipes": "Recipes",
+    "deployments": "Deployments",
+    "playground": "Playground",
+    "benchmarks": "Benchmarks",
+    "logout": "Log Out",
+    "hostGpu": "Host GPU"
+  },
+  "account": {
+    "menuLabel": "Account menu",
+    "settings": "Settings",
+    "about": "About"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage console access and host details",
+    "changePassword": "Change password",
+    "currentPasswordLabel": "Current password",
+    "newPasswordLabel": "New password",
+    "confirmLabel": "Confirm new password",
+    "submit": "Save password",
+    "submitting": "Saving…",
+    "success": "Password changed.",
+    "language": {
+      "title": "Language",
+      "description": "Applies to this browser only.",
+      "en": "English",
+      "zh-TW": "繁體中文"
+    },
+    "logoutAll": {
+      "button": "Sign out of all devices",
+      "description": "Ends every signed-in session, including this one.",
+      "confirmTitle": "Sign out of all devices?",
+      "confirmBody": "Every browser signed in to this console, including this one, will be signed out. You'll need to sign in again.",
+      "confirm": "Sign out everywhere",
+      "cancel": "Cancel"
+    },
+    "parameters": {
+      "title": "System parameters",
+      "description": "Changes apply to new deployments and sign-ins without a restart.",
+      "loadError": "Couldn't load system parameters.",
+      "default": "Default: {{value}}",
+      "defaultEmpty": "Default: (empty)",
+      "secretHint": "Stored encrypted and shown masked. Type a new token to replace it, or clear the field to remove it.",
+      "readOnly": "Read-only — set by environment variable",
+      "unsaved_one": "{{count}} unsaved change",
+      "unsaved_other": "{{count}} unsaved changes",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "leaveConfirm": "You have unsaved system parameter changes. Leave this page and discard them?",
+      "saved": "System parameters saved.",
+      "labels": {
+        "vllm_default_version": "Default vLLM version",
+        "deploy_port_min": "Deployment port range — minimum",
+        "deploy_port_max": "Deployment port range — maximum",
+        "deploy_health_timeout_seconds": "Health check timeout (seconds)",
+        "session_ttl_hours": "Sign-in session lifetime (hours)",
+        "models_volume": "Models volume",
+        "docker_network": "Docker network",
+        "hf_token": "HuggingFace access token",
+        "modelscope_token": "ModelScope access token"
+      }
+    }
+  },
+  "benchmarks": {
+    "title": "Benchmarks",
+    "subtitle": "Measure a deployment's throughput and latency with GuideLLM.",
+    "loading": "Loading…",
+    "error": "Couldn't load benchmarks.",
+    "empty": {
+      "title": "No running deployments",
+      "body": "Start a deployment first, then benchmark it here.",
+      "cta": "Go to deployments"
+    },
+    "new": {
+      "started": "Benchmark started.",
+      "title": "New benchmark",
+      "deploymentLabel": "Deployment",
+      "scenarioLabel": "Scenario",
+      "sweep": "Concurrency {{levels}} · {{seconds}} s per level · about {{minutes}} min",
+      "start": "Start benchmark",
+      "busy": "A benchmark is already running. Wait for it to finish or cancel it."
+    },
+    "scenario": {
+      "chat": {
+        "title": "Chat",
+        "desc": "Short prompts with medium replies."
+      },
+      "rag": {
+        "title": "RAG long context",
+        "desc": "Long retrieved context, short answer."
+      },
+      "longform": {
+        "title": "Long-form generation",
+        "desc": "Short prompt, long output."
+      },
+      "lengths": "{{prompt}} in / {{output}} out tokens"
+    },
+    "confirm": {
+      "eyebrow": "PERFORMANCE IMPACT",
+      "title": "Benchmark {{model}}?",
+      "body": "Service performance will be affected during the benchmark. GuideLLM sends concurrent requests to this deployment for about {{minutes}} min, so anyone else using it will see slower responses.",
+      "confirm": "Start benchmark",
+      "cancel": "Cancel"
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "progress": {
+      "level": "Concurrency {{concurrency}}",
+      "pending": "Waiting",
+      "running": "Running · {{elapsed}} / {{seconds}} s",
+      "done": "{{tps}} tok/s",
+      "cancel": "Cancel benchmark",
+      "noReport": "No report is kept until every level finishes."
+    },
+    "stopped": "Run stopped",
+    "report": {
+      "kpi": {
+        "throughput": "Peak output throughput",
+        "ttft": "TTFT p50 at lowest concurrency",
+        "itl": "ITL p50 at lowest concurrency",
+        "success": "Request success rate"
+      },
+      "chart": {
+        "throughput": "Output tokens/s",
+        "ttft": "TTFT p95",
+        "itl": "ITL p95",
+        "success": "Success rate"
+      },
+      "table": {
+        "concurrency": "Concurrency",
+        "requests": "Requests",
+        "success": "Success",
+        "outputTps": "Output tok/s",
+        "rps": "Req/s",
+        "ttft": "TTFT p50 / p95",
+        "itl": "ITL p50 / p95",
+        "latency": "Latency p50 / p95"
+      },
+      "environment": "{{gpu}} · {{image}} · GuideLLM {{version}}"
+    },
+    "history": {
+      "title": "History",
+      "empty": "No benchmarks yet.",
+      "delete": "Delete"
+    },
+    "delete": {
+      "eyebrow": "DELETE BENCHMARK",
+      "title": "Delete this benchmark?",
+      "body": "The report and all of its numbers are removed permanently.",
+      "confirm": "Delete benchmark",
+      "cancel": "Cancel"
+    }
+  }
+}

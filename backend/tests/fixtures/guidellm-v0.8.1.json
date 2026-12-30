@@ -1,0 +1,80 @@
+{
+ "metadata": {
+  "version": 2,
+  "guidellm_version": "0.8.1"
+ },
+ "benchmarks": [
+  {
+   "start_time": 1793468119.4657874,
+   "end_time": 1793468127.4657874,
+   "metrics": {
+    "request_totals": {
+     "successful": 50,
+     "errored": 0,
+     "incomplete": 0,
+     "total": 50
+    },
+    "requests_per_second": {
+     "successful": {
+      "mean": 6.0,
+      "percentiles": {
+       "p50": 6.177787793493614,
+       "p95": 6.73508961805143,
+       "p99": 6.885581874863538
+      }
+     }
+    },
+    "request_latency": {
+     "successful": {
+      "mean": 0.321476411819458,
+      "percentiles": {
+       "p50": 0.32141900062561035,
+       "p95": 0.32210564613342285,
+       "p99": 0.32276368141174316
+      }
+     }
+    },
+    "time_to_first_token_ms": {
+     "successful": {
+      "mean": 11.098166306813557,
+      "percentiles": {
+       "p50": 11.042594909667969,
+       "p95": 11.464595794677734,
+       "p99": 11.808395385742188
+      }
+     }
+    },
+    "inter_token_latency_ms": {
+     "successful": {
+      "mean": 10.003806852525281,
+      "percentiles": {
+       "p50": 10.004520416259766,
+       "p95": 10.024732159030053,
+       "p99": 10.026308798020885
+      }
+     }
+    },
+    "time_per_output_token_ms": {
+     "successful": {
+      "mean": 10.038091242313385,
+      "percentiles": {
+       "p50": 10.036155581474304,
+       "p95": 10.05738228559494,
+       "p99": 10.064937174320221
+      }
+     }
+    },
+    "output_tokens_per_second": {
+     "successful": {
+      "mean": 197.75,
+      "percentiles": {
+       "p50": 199.89534135589182,
+       "p95": 200.3776036690235,
+       "p99": 200.4925430210325
+      }
+     }
+    }
+   }
+  }
+ ]
+}

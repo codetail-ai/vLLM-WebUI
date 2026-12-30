@@ -1,0 +1,46 @@
+entries:
+  Qwen/Qwen3.5-27B:
+    repo_id: Qwen/Qwen3.5-27B
+    checked_at: "2026-11-14"
+  Qwen/Qwen3.5-27B-FP8:
+    missing: true
+    checked_at: "2026-11-14"
+  Qwen/Qwen3.5-27B-GPTQ-Int4:
+    repo_id: Qwen/Qwen3.5-27B-GPTQ-Int4
+    checked_at: "2026-11-14"
+  Qwen/Qwen3.5-4B:
+    repo_id: Qwen/Qwen3.5-4B
+    checked_at: "2026-11-14"
+  TestOrg/HW-Mixed:
+    missing: true
+    checked_at: "2026-11-14"
+  TestOrg/Nightly-Model:
+    missing: true
+    checked_at: "2026-11-14"
+  TestOrg/Stale-Manual:
+    repo_id: Mirror/Stale-Manual
+    manual: true
+  TestOrg/Stale-Normal:
+    repo_id: TestOrg/Stale-Normal
+    checked_at: "2026-11-14"
+  TestOrg/Version-Mix:
+    missing: true
+    checked_at: "2026-11-14"
+  TestOrg/Version-Mix-FP4:
+    missing: true
+    checked_at: "2026-11-14"
+  google/gemma-4-12B-it:
+    missing: true
+    checked_at: "2026-11-14"
+  google/gemma-4-12B-it-qat-w4a16-ct:
+    missing: true
+    checked_at: "2026-11-14"
+  meta-llama/Llama-3.1-8B-Instruct:
+    repo_id: LLM-Research/Meta-Llama-3.1-8B-Instruct
+    manual: true
+  nvidia/Llama-3.1-8B-Instruct-NVFP4:
+    missing: true
+    checked_at: "2026-11-14"
+  openai/gpt-oss-20b:
+    missing: true
+    checked_at: "2026-11-14"

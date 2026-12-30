@@ -1,0 +1,18 @@
+#!/bin/sh
+root=$(git rev-parse --show-toplevel) || exit 1
+tmp=$(mktemp -d) || exit 1
+trap 'rm -rf "$tmp"' EXIT
+list="$tmp.list"
+trap 'rm -rf "$tmp" "$list"' EXIT
+git diff --cached --name-only -z --diff-filter=ACMR > "$list"
+[ -s "$list" ] || exit 0
+xargs -0 git checkout-index --prefix="$tmp/" -- < "$list" || exit 1
+status=0
+cd "$tmp" || exit 1
+if [ -n "$(find . -type f -name '*.py' -print -quit)" ]; then
+  find . -type f -name '*.py' -exec python3 "$root/scripts/check_no_comments.py" {} + || status=1
+fi
+if [ -n "$(find . -type f \( -name '*.ts' -o -name '*.tsx' \) -print -quit)" ]; then
+  find . -type f \( -name '*.ts' -o -name '*.tsx' \) -exec node "$root/web/scripts/check-no-comments.mjs" {} + || status=1
+fi
+exit $status

@@ -1,0 +1,312 @@
+{
+  "schema_version": 2,
+  "source": {
+    "repo": "vllm-project/recipes",
+    "commit": "5b52d0867da7b7f06563456f20ef1b5281e3528f",
+    "synced_at": "2026-07-12"
+  },
+  "recipes": [
+    {
+      "id": "google/gemma-4-12b-it",
+      "title": "Gemma 4 12B IT",
+      "provider": "Google",
+      "description": "Google's encoder-free unified Gemma 4 dense model (12B) with native text, image, and audio, plus thinking mode and tool-use protocol.",
+      "source_url": "https://recipes.vllm.ai/Google/gemma-4-12B-it",
+      "hf_id": "google/gemma-4-12B-it",
+      "architecture": "dense",
+      "parameter_count": "12B",
+      "active_parameters": "12B",
+      "context_length": 131072,
+      "min_vllm_version": "0.23.0",
+      "tasks": ["multimodal", "text"],
+      "difficulty": "intermediate",
+      "base_args": [],
+      "base_env": {},
+      "features": {
+        "tool_calling": {
+          "description": "Enable automatic tool choice with Gemma 4 parser and chat template",
+          "args": ["--enable-auto-tool-choice", "--tool-call-parser", "gemma4", "--chat-template", "examples/tool_chat_template_gemma4.jinja"]
+        },
+        "reasoning": {
+          "description": "Enable structured thinking/reasoning output",
+          "args": ["--reasoning-parser", "gemma4"]
+        },
+        "spec_decoding": {
+          "description": "MTP speculative decoding for accelerated inference",
+          "args": ["--speculative-config", "{\"model\":\"google/gemma-4-12B-it-assistant\",\"num_speculative_tokens\":4}"]
+        }
+      },
+      "variants": [
+        {
+          "name": "w4a16",
+          "model_id": "google/gemma-4-12B-it-qat-w4a16-ct",
+          "precision": "int4",
+          "vram_minimum_gb": 9,
+          "description": "W4A16 QAT (4-bit weights, 16-bit activations, group_size=32) via compressed-tensors — runs on any GPU",
+          "extra_args": [],
+          "min_vllm_version": "0.23.0",
+          "extra_env": {},
+          "modelscope_id": null
+        },
+        {
+          "name": "default",
+          "model_id": "google/gemma-4-12B-it",
+          "precision": "bf16",
+          "vram_minimum_gb": 29,
+          "description": "Full BF16 — single 40 GB+ NVIDIA GPU",
+          "extra_args": [],
+          "min_vllm_version": "0.23.0",
+          "extra_env": {},
+          "modelscope_id": null
+        }
+      ]
+    },
+    {
+      "id": "meta-llama/llama-3.1-8b-instruct",
+      "title": "Llama-3.1-8B-Instruct",
+      "provider": "Meta",
+      "description": "Meta's Llama 3.1 8B dense instruction-tuned language model with 128K context",
+      "source_url": "https://recipes.vllm.ai/meta-llama/Llama-3.1-8B-Instruct",
+      "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "architecture": "dense",
+      "parameter_count": "8B",
+      "active_parameters": "8B",
+      "context_length": 131072,
+      "min_vllm_version": "0.6.0",
+      "tasks": ["text"],
+      "difficulty": "beginner",
+      "base_args": [],
+      "base_env": {},
+      "features": {
+        "spec_decoding": {
+          "description": "EAGLE3 speculative decoding (requires vLLM >= 0.9.0)",
+          "args": ["--speculative-config", "{\"model\":\"RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3\",\"method\":\"eagle3\",\"num_speculative_tokens\":3}"]
+        }
+      },
+      "variants": [
+        {
+          "name": "nvfp4",
+          "model_id": "nvidia/Llama-3.1-8B-Instruct-NVFP4",
+          "precision": "nvfp4",
+          "vram_minimum_gb": 5,
+          "description": "NVIDIA NVFP4 quantized weights for Blackwell GPUs",
+          "extra_args": ["--kv-cache-dtype", "fp8"],
+          "min_vllm_version": "0.6.0",
+          "extra_env": {},
+          "modelscope_id": null
+        },
+        {
+          "name": "nvidia_fp8",
+          "model_id": "nvidia/Llama-3.1-8B-Instruct-FP8",
+          "precision": "fp8",
+          "vram_minimum_gb": 10,
+          "description": "FP8 quantized weights for Hopper/Blackwell GPUs",
+          "extra_args": ["--kv-cache-dtype", "fp8"],
+          "min_vllm_version": "0.6.0",
+          "extra_env": {},
+          "modelscope_id": null
+        },
+        {
+          "name": "default",
+          "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+          "precision": "bf16",
+          "vram_minimum_gb": 20,
+          "description": "Full precision BF16",
+          "extra_args": [],
+          "min_vllm_version": "0.6.0",
+          "extra_env": {},
+          "modelscope_id": "LLM-Research/Meta-Llama-3.1-8B-Instruct"
+        }
+      ]
+    },
+    {
+      "id": "openai/gpt-oss-20b",
+      "title": "GPT-OSS 20B",
+      "provider": "OpenAI",
+      "description": "OpenAI's gpt-oss-20b — 21B-total / 3.6B-active MoE reasoning model with native MXFP4 quant; fits in 16GB VRAM",
+      "source_url": "https://recipes.vllm.ai/openai/gpt-oss-20b",
+      "hf_id": "openai/gpt-oss-20b",
+      "architecture": "moe",
+      "parameter_count": "21B",
+      "active_parameters": "3.6B",
+      "context_length": 131072,
+      "min_vllm_version": "0.10.0",
+      "tasks": ["text"],
+      "difficulty": "beginner",
+      "base_args": [],
+      "base_env": {},
+      "features": {
+        "tool_calling": {
+          "description": "OpenAI harmony tool-call parser with automatic tool choice",
+          "args": ["--tool-call-parser", "openai", "--enable-auto-tool-choice"]
+        }
+      },
+      "variants": [
+        {
+          "name": "default",
+          "model_id": "openai/gpt-oss-20b",
+          "precision": "mxfp4",
+          "vram_minimum_gb": 16,
+          "description": "MXFP4 MoE weights — fits in 16GB VRAM on a single consumer or datacenter GPU",
+          "extra_args": [],
+          "min_vllm_version": "0.10.0",
+          "extra_env": {},
+          "modelscope_id": null
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.5-27b",
+      "title": "Qwen3.5-27B",
+      "provider": "Qwen",
+      "description": "Qwen3.5 dense multimodal model (27B) with gated delta networks hybrid attention, MTP, and 262K context",
+      "source_url": "https://recipes.vllm.ai/Qwen/Qwen3.5-27B",
+      "hf_id": "Qwen/Qwen3.5-27B",
+      "architecture": "dense",
+      "parameter_count": "27B",
+      "active_parameters": "27B",
+      "context_length": 262144,
+      "min_vllm_version": "0.17.0",
+      "tasks": ["multimodal", "text"],
+      "difficulty": "beginner",
+      "base_args": ["--trust-remote-code"],
+      "base_env": {},
+      "features": {
+        "tool_calling": {
+          "description": "Enable automatic tool choice with Qwen3 Coder parser",
+          "args": ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"]
+        },
+        "reasoning": {
+          "description": "Enable chain-of-thought reasoning with Qwen3 parser",
+          "args": ["--reasoning-parser", "qwen3"]
+        },
+        "spec_decoding": {
+          "description": "Multi-token prediction speculative decoding for lower latency",
+          "args": ["--speculative-config", "{\"method\":\"mtp\",\"num_speculative_tokens\":1}"]
+        },
+        "text_only": {
+          "description": "Skip loading the vision encoder for text-only workloads — frees VRAM for KV cache. Mutually exclusive with encoder_parallel.",
+          "args": ["--language-model-only"]
+        },
+        "encoder_parallel": {
+          "description": "Run the vision encoder in data-parallel mode — avoids TP comm overhead on the small encoder. Mutually exclusive with text_only.",
+          "args": ["--mm-encoder-tp-mode", "data"]
+        }
+      },
+      "variants": [
+        {
+          "name": "gptq_int4",
+          "model_id": "Qwen/Qwen3.5-27B-GPTQ-Int4",
+          "precision": "int4",
+          "vram_minimum_gb": 17,
+          "description": "GPTQ Int4 checkpoint — fits on a single 24 GB GPU",
+          "extra_args": [],
+          "min_vllm_version": "0.17.0",
+          "extra_env": {},
+          "modelscope_id": "Qwen/Qwen3.5-27B-GPTQ-Int4"
+        },
+        {
+          "name": "fp8",
+          "model_id": "Qwen/Qwen3.5-27B-FP8",
+          "precision": "fp8",
+          "vram_minimum_gb": 33,
+          "description": "Qwen official FP8 checkpoint — single 40 GB GPU",
+          "extra_args": [],
+          "min_vllm_version": "0.17.0",
+          "extra_env": {},
+          "modelscope_id": null
+        },
+        {
+          "name": "default",
+          "model_id": "Qwen/Qwen3.5-27B",
+          "precision": "bf16",
+          "vram_minimum_gb": 65,
+          "description": "Full precision BF16 — fits on 1x H200 or 2x H100",
+          "extra_args": [],
+          "min_vllm_version": "0.17.0",
+          "extra_env": {},
+          "modelscope_id": "Qwen/Qwen3.5-27B"
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen3.5-4b",
+      "title": "Qwen3.5-4B",
+      "provider": "Qwen",
+      "description": "Qwen3.5 compact dense multimodal model (4B) — fits on 16 GB consumer GPUs with full 262K context or one Xeon 6 NUMA node",
+      "source_url": "https://recipes.vllm.ai/Qwen/Qwen3.5-4B",
+      "hf_id": "Qwen/Qwen3.5-4B",
+      "architecture": "dense",
+      "parameter_count": "4B",
+      "active_parameters": "4B",
+      "context_length": 262144,
+      "min_vllm_version": "0.17.0",
+      "tasks": ["multimodal", "text"],
+      "difficulty": "beginner",
+      "base_args": ["--trust-remote-code"],
+      "base_env": {},
+      "features": {
+        "tool_calling": {
+          "description": "Enable automatic tool choice with Qwen3 Coder parser",
+          "args": ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"]
+        },
+        "reasoning": {
+          "description": "Enable chain-of-thought reasoning with Qwen3 parser",
+          "args": ["--reasoning-parser", "qwen3"]
+        },
+        "spec_decoding": {
+          "description": "Multi-token prediction speculative decoding for lower latency",
+          "args": ["--speculative-config", "{\"method\":\"mtp\",\"num_speculative_tokens\":1}"]
+        },
+        "text_only": {
+          "description": "Skip loading the vision encoder for text-only workloads.",
+          "args": ["--language-model-only"]
+        }
+      },
+      "variants": [
+        {
+          "name": "default",
+          "model_id": "Qwen/Qwen3.5-4B",
+          "precision": "bf16",
+          "vram_minimum_gb": 10,
+          "description": "Full precision BF16 — fits on a single 16 GB GPU or one Xeon 6 NUMA node",
+          "extra_args": [],
+          "min_vllm_version": "0.17.0",
+          "extra_env": {},
+          "modelscope_id": "Qwen/Qwen3.5-4B"
+        }
+      ]
+    },
+    {
+      "id": "test/stub-slow",
+      "title": "Stub Slow",
+      "provider": "Test",
+      "description": "Deploy-test stub with delayed health",
+      "source_url": "https://example.com/stub-slow",
+      "hf_id": "test/stub-slow",
+      "architecture": "dense",
+      "parameter_count": "0B",
+      "active_parameters": "0B",
+      "context_length": 2048,
+      "min_vllm_version": "0.6.0",
+      "tasks": ["text"],
+      "difficulty": "beginner",
+      "base_args": [],
+      "base_env": {"STUB_STARTUP_DELAY": "5"},
+      "features": {},
+      "variants": [
+        {
+          "name": "default",
+          "model_id": "test/stub-slow",
+          "precision": "bf16",
+          "vram_minimum_gb": 1,
+          "description": "stub",
+          "extra_args": [],
+          "min_vllm_version": "0.6.0",
+          "extra_env": {},
+          "modelscope_id": null
+        }
+      ]
+    }
+  ]
+}

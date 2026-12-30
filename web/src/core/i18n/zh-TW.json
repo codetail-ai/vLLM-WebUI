@@ -1,0 +1,213 @@
+{
+  "errors": {
+    "auth": {
+      "unauthorized": "請先登入。",
+      "invalid_credentials": "帳號或密碼不正確。",
+      "invalid_password": "密碼不正確。",
+      "already_initialized": "管理員密碼已設定過了。",
+      "not_initialized": "請先設定管理員密碼。",
+      "password_too_short": "密碼至少需要 8 個字元。",
+      "username_invalid": "帳號須為 4–32 個小寫英文字母或數字。",
+      "too_many_attempts": "登入失敗次數過多，請過幾分鐘再試。"
+    },
+    "recipes": {
+      "not_found": "找不到這個配方。",
+      "custom": {
+        "in_use": "仍有部署使用這個自訂模型，請先刪除該部署。"
+      }
+    },
+    "models": {
+      "not_found": "找不到這筆下載。",
+      "invalid_state": "目前的下載狀態不支援這個操作。",
+      "source_unavailable": "這個變體沒有 ModelScope 來源，請改用 HuggingFace。",
+      "repo_not_found": "在所選來源找不到這個模型。",
+      "hub_unreachable": "無法從所選來源取得模型資訊。請檢查網路連線後再試一次。",
+      "gated": "這個模型需要 HuggingFace 存取 token。",
+      "in_use": "這個模型仍有部署在使用，請先刪除該部署。",
+      "variant_not_found": "這個配方沒有該變體。",
+      "local": {
+        "missing_files": "這個路徑下找不到必要的檔案（config.json 與至少一個權重檔）。"
+      }
+    },
+    "deployments": {
+      "not_found": "找不到這個部署。",
+      "invalid_state": "這個部署目前的狀態不允許此操作。",
+      "variant_not_found": "這個配方沒有該變體。",
+      "stop_failed": "無法停止容器。請確認 Docker 正在執行後再試一次。",
+      "start_failed": "無法啟動容器。請確認 Docker 正在執行後再試一次。",
+      "delete_failed": "無法移除容器，因此保留了這個部署。請再試一次。",
+      "regenerate_failed": "無法重建容器。請再試一次。",
+      "override_invalid": "有一個引擎參數無效——控制旗標與受管參數不能寫在自訂參數裡。"
+    },
+    "playground": {
+      "deployment_not_running": "這個部署已經不在執行中。請選擇執行中的部署後再試一次。",
+      "upstream_rejected": "模型伺服器拒絕了這次請求。請清除對話或移除圖片後再試。",
+      "upstream_unreachable": "無法連上模型伺服器。請檢查該部署後再試一次。"
+    },
+    "settings": {
+      "invalid": "有欄位不合法，所有變更都未儲存。",
+      "invalid_format": "請輸入 vLLM 版本號，例如 0.25.0。",
+      "not_integer": "請輸入整數。",
+      "out_of_range": "須介於 {{min}} 到 {{max}} 之間。",
+      "port_range_excludes_deployments": "既有部署使用埠 {{ports}}，範圍須涵蓋這些埠。",
+      "port_range_inverted": "埠範圍的最小值須小於最大值。",
+      "read_only": "此值為唯讀。",
+      "unknown_key": "不明的設定項目。"
+    },
+    "timeout": "伺服器未在時限內回應。請確認它正在執行後再試一次。",
+    "unknown": "發生錯誤，請再試一次。",
+    "validation": {
+      "required_fields": "帳號與密碼為必填。",
+      "password_mismatch": "兩次輸入的密碼不一致。",
+      "positive_integer": "請輸入大於 0 的整數。",
+      "ratio": "請輸入大於 0、不超過 1 的數字。"
+    },
+    "benchmarks": {
+      "busy": "已有一輪效能測試在執行，請等它結束或先取消。",
+      "context_exceeded": "這個情境的輸入加輸出長度超過部署的最大模型長度。請改選較短的情境，或調高 max_model_len。",
+      "deployment_not_running": "這個部署沒有在執行。請先啟動，再執行效能測試。",
+      "docker_unavailable": "無法連上 Docker。請確認 Docker 正在執行後再試一次。",
+      "invalid_state": "這輪效能測試目前無法執行這個動作，請重新整理後再試。",
+      "not_found": "這輪效能測試已不存在。"
+    }
+  },
+  "hardware": {
+    "no_gpu": {
+      "driver_missing": "找不到 NVIDIA 驅動程式或 NVML 函式庫。",
+      "nvml_error": "查詢 GPU 時發生 NVML 錯誤。"
+    }
+  },
+  "recipes": {
+    "incompatible": {
+      "vram": "權重約需 {{required_gb}} GB VRAM（不含 KV cache），可用 {{available_gb}} GB"
+    }
+  },
+  "deploy": {
+    "download": {
+      "status": {
+        "pending": "排隊中",
+        "downloading": "下載中",
+        "awaiting_token": "等待 token",
+        "completed": "已完成",
+        "failed": "失敗",
+        "canceled": "已取消"
+      },
+      "failReason": {
+        "access_denied": "模型來源拒絕下載（401／403／404）。請確認 repo ID 與 token 的存取權限。",
+        "disk_full": "磁碟空間不足，無法繼續下載。",
+        "disk_unwritable": "模型目錄無法寫入（唯讀或權限不足）。",
+        "network_interrupted": "下載因網路錯誤而中斷。",
+        "stalled": "下載太久沒有進度，已停止。請檢查網路後再繼續下載。"
+      }
+    },
+    "errors": {
+      "vram_insufficient": {
+        "headline": "可用 VRAM 不足，無法部署這個模型",
+        "body": "這個配方需要 {{required_gb}} GB VRAM，目前只剩 {{free_gb}} GB 可用。請停止其他部署以釋出記憶體，或改選較小的模型。",
+        "body_runtime": "載入模型時 GPU 記憶體耗盡。請釋出 VRAM 或改選較小的模型。"
+      },
+      "port_conflict": {
+        "headline": "埠號 {{port}} 已被占用",
+        "headline_range": "沒有可用的埠號",
+        "body": "這台主機上已有另一個行程在監聽埠號 {{port}}。請改用其他埠號，或停止衝突的行程。",
+        "body_range": "{{range_min}} 到 {{range_max}} 之間的埠號全被占用。請停止其他部署，或手動指定埠號。",
+        "body_owned": "埠號 {{port}} 已被部署 {{occupied_by}} 佔用。請改用其他埠號，或先停止該部署。"
+      },
+      "container_name_conflict": {
+        "headline": "已存在名為 {{name}} 的容器",
+        "body": "另一個部署正在使用容器名稱 {{name}}。請先停止或刪除它，再重新部署這個模型。",
+        "body_owned": "容器名 {{name}} 已被部署 {{occupied_by}} 佔用。請先停止或刪除它，再重新部署這個模型。"
+      },
+      "model_files_missing": {
+        "headline": "磁碟上找不到模型檔案",
+        "body": "找不到這個部署所需的模型檔案。請重新下載模型後再重試。"
+      },
+      "image_pull_failed": {
+        "headline": "無法拉取 vLLM 映像",
+        "body": "拉取 {{tag}} 失敗。請檢查網路連線與該映像標籤是否存在，然後重試。"
+      },
+      "container_exited": {
+        "headline": "vLLM 非預期結束",
+        "body": "容器在通過健康檢查前就以結束碼 {{exit_code}} 停止。詳情請查看日誌。"
+      },
+      "runtime_oom": {
+        "headline": "執行期間 GPU 記憶體耗盡",
+        "body": "容器因記憶體不足被強制結束。請調低 --max-model-len 或改選較小的模型，然後重新啟動。"
+      },
+      "runtime_exit": {
+        "headline": "vLLM 非預期停止",
+        "body": "容器非預期結束（結束碼 {{exit_code}}）。詳情請查看日誌。",
+        "body_missing": "這個部署的容器已不存在。請重試以重新部署，或刪除這個部署。",
+        "body_unresponsive": "容器仍在執行，但已停止回應健康檢查。請查看日誌，然後重新啟動或重新部署。"
+      },
+      "health_timeout": {
+        "headline": "健康檢查逾時",
+        "body": "vLLM 未在 {{timeout_seconds}} 秒內通過健康檢查。如果這個模型本來就載入得慢，請調高 DEPLOY_HEALTH_TIMEOUT_SECONDS 後重試。",
+        "body_loading": "啟動逾時（{{timeout_minutes}} 分鐘）到期時 vLLM 仍在載入，日誌還在前進。請加長啟動逾時後重試。",
+        "body_stalled": "vLLM 未在 {{timeout_minutes}} 分鐘內通過健康檢查，且日誌早已停止前進，看起來卡住了。重試前請先查看下方的失敗日誌。"
+      },
+      "docker_unavailable": {
+        "headline": "無法連上 Docker daemon",
+        "body": "主控台需要 Docker 才能得知哪些埠號與容器名已被佔用。請確認 Docker daemon 正在執行後再試一次。"
+      },
+      "kv_cache_insufficient": {
+        "headline": "KV cache 放不下設定的 max-model-len",
+        "body": "可用 VRAM 不足以容納設定的 max-model-len 所需的 KV cache。請調低 --max-model-len 或調高 --gpu-memory-utilization 後重試。",
+        "body_suggested": "max-model-len 設為 {{max_model_len}}，但可用 VRAM 只容得下約 {{suggested_max_model_len}} 個 token 的 KV cache。請把 --max-model-len 調到 {{suggested_max_model_len}} 以下，或調高 --gpu-memory-utilization 後重試。"
+      },
+      "architecture_unsupported": {
+        "headline": "這個 vLLM 版本不支援此模型",
+        "body": "vLLM 不認得模型架構 {{architecture}}。請改用較新的 vLLM 映像，或選擇其他模型。"
+      },
+      "unknown_argument": {
+        "headline": "vLLM 不認得某個參數",
+        "body": "vLLM 不認得 {{args}}。請在自訂參數中移除或修正後重試。"
+      },
+      "model_access_denied": {
+        "headline": "模型存取遭拒",
+        "body": "vLLM 載入模型時遇到 401／403 或 gated repo 錯誤。請確認模型檔案已完整下載，或 HuggingFace token 具備此 repo 的存取權後重試。"
+      },
+      "cuda_driver_insufficient": {
+        "headline": "NVIDIA 驅動版本太舊，無法執行此 vLLM 映像",
+        "body": "這個映像需要比主機上更新的 CUDA 驅動。請更新 NVIDIA 驅動，或改用較舊的 vLLM 映像。"
+      },
+      "smoke_failed": {
+        "headline": "冒煙測試失敗",
+        "body": "vLLM 已通過健康檢查，但測試用的 chat 請求失敗（HTTP {{status_code}}）：{{body}}",
+        "body_no_response": "vLLM 已通過健康檢查，但測試用的 chat 請求沒有回應：{{body}}"
+      }
+    },
+    "warnings": {
+      "image_not_local": "本機還沒有映像 {{tag}}，部署時會先拉取（可能要一段時間）。",
+      "vram_over_free": "GPU {{gpu}}：這個比例要佔 {{need_gb}} GB，但只剩 {{free_gb}} GB 空閒，vLLM 會拒絕啟動。建議改成 {{suggested}} 以下。"
+    }
+  },
+  "deployments": {
+    "status": {
+      "pending": "等待中",
+      "pulling_image": "拉取映像中",
+      "starting_container": "啟動中",
+      "checking_health": "健康檢查",
+      "running": "執行中",
+      "stopping": "停止中",
+      "stopped": "已停止",
+      "failed": "失敗"
+    }
+  },
+  "flags": {
+    "dtype": "模型權重精度",
+    "quantization": "量化方式",
+    "kv_cache_dtype": "KV cache 精度",
+    "enforce_eager": "停用 CUDA graph",
+    "tensor_parallel_size": "跨 GPU 的張量平行度",
+    "max_num_seqs": "最大並行序列數"
+  },
+  "benchmarks": {
+    "abort": {
+      "target_changed": "執行期間部署重啟、停止或參數被修改，數字不可信，已捨棄。",
+      "load_generator_failed": "GuideLLM 發壓容器失敗，或輸出無法解析。",
+      "user_aborted": "已取消，不保留任何數字。",
+      "interrupted": "執行期間 WebUI 後端重啟，這輪已中止。"
+    }
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "app": {
+    "title": "vLLM WebUI",
+    "subtitle": "部署主控台",
+    "footer": "vLLM WebUI v{{version}} · 本機執行個體"
+  },
+  "common": {
+    "retry": "重試",
+    "loading": {
+      "deploying": "部署中…",
+      "downloading": "開始下載…",
+      "starting": "啟動中…",
+      "stopping": "停止中…",
+      "canceling": "取消中…",
+      "retrying": "重試中…",
+      "deleting": "刪除中…"
+    },
+    "unreachable": {
+      "title": "無法連上伺服器",
+      "body": "主控台讀不到你的登入狀態。後端可能正在啟動，或目前無法使用。",
+      "retry": "再試一次"
+    }
+  },
+  "password": {
+    "show": "顯示密碼",
+    "hide": "隱藏密碼"
+  },
+  "login": {
+    "title": "請先登入",
+    "usernameLabel": "帳號",
+    "passwordLabel": "密碼",
+    "signIn": "登入",
+    "signingIn": "登入中…"
+  },
+  "setup": {
+    "welcomeTitle": "歡迎使用 vLLM WebUI",
+    "welcomeSubtitle": "以本機為主的 vLLM 部署與維運主控台。為了保護這個執行個體，第一步請先建立管理員帳號。",
+    "welcomeCta": "建立管理員帳號",
+    "features": {
+      "deploy": {
+        "title": "部署模型",
+        "desc": "依配方啟動並設定 vLLM 引擎。"
+      },
+      "monitor": {
+        "title": "監控部署",
+        "desc": "追蹤健康狀態、日誌與即時吞吐量。"
+      },
+      "benchmark": {
+        "title": "執行效能測試",
+        "desc": "量測延遲與每秒 token 數。"
+      }
+    },
+    "title": "建立管理員帳號",
+    "subtitle": "首次設定——這組帳號用來保護你的本機執行個體。",
+    "usernameLabel": "帳號",
+    "passwordLabel": "密碼",
+    "confirmLabel": "確認密碼",
+    "hint": "請使用至少 8 個字元。憑證僅儲存在本機。",
+    "submit": "建立帳號",
+    "submitting": "建立中…"
+  },
+  "hardware": {
+    "hostGpu": "{{n}}× {{name}} · {{gb}} GB",
+    "no_gpu": {
+      "short": "未偵測到 GPU",
+      "title": "未偵測到 GPU",
+      "intro": "主控台找不到 NVIDIA GPU，因此無法檢查相容性。請依下列步驟處理：",
+      "step1": "在主機上安裝 NVIDIA 驅動程式（可用 nvidia-smi 確認）。",
+      "step2": "安裝 NVIDIA Container Toolkit，讓 Docker 能存取 GPU。",
+      "step3": "保留 docker-compose.yml 中 webui 服務的 \"gpus: all\"，然後重新啟動整組服務。",
+      "docs": "NVIDIA Container Toolkit 安裝指南"
+    }
+  },
+  "recipes": {
+    "title": "配方",
+    "subtitle": "精選的 vLLM 服務配方，已依你的硬體調校",
+    "loading": "載入配方中…",
+    "error": "無法載入配方。",
+    "empty": "沒有符合目前篩選條件的配方。",
+    "searchPlaceholder": "搜尋模型、提供者或 HF id…",
+    "familyAll": "所有系列",
+    "vramAll": "不限 VRAM",
+    "vramOption": "≤ {{gb}} GB",
+    "onlyCompatible": "只看相容",
+    "gpuChip": "偵測到 {{n}}× {{name}} · {{gb}} GB",
+    "shownCount": "顯示第 {{from}}–{{to}} 個，共 {{total}} 個配方",
+    "pagination": {
+      "range": "第 {{page}} / {{pages}} 頁 · 每頁 {{perPage}} 個",
+      "prev": "上一頁",
+      "next": "下一頁",
+      "goToPage": "前往第 {{page}} 頁"
+    },
+    "badge": {
+      "compatible": "相容",
+      "incompatible": "不相容",
+      "vramHint": "依權重的 VRAM 參考值估算，不含 KV cache"
+    },
+    "card": {
+      "params": "參數量",
+      "quant": "量化",
+      "minVram": "最低 VRAM",
+      "vramValue": "{{gb}} GB",
+      "context": "上下文長度",
+      "expand": "詳細資訊",
+      "activeParams": "{{total}}（啟用 {{active}}）",
+      "modelscope": "ModelScope 可下載",
+      "customTag": "自訂"
+    },
+    "detail": {
+      "close": "關閉",
+      "loading": "載入中…",
+      "error": "無法載入配方詳細資訊。",
+      "arguments": "vLLM 參數",
+      "features": "選用功能",
+      "variants": "變體",
+      "variant": "變體",
+      "precision": "精度",
+      "vram": "最低 VRAM",
+      "fits": "相容",
+      "source": "查看官方配方",
+      "deploy": "部署",
+      "deleteCustom": "刪除自訂模型",
+      "sourceCustom": "查看模型頁面"
+    },
+    "gated": {
+      "eyebrow": "受限模型",
+      "title": "HuggingFace 存取 token",
+      "body": "{{modelId}} 是受限模型，必須先由 HuggingFace 授權你的帳號才能下載。",
+      "step1": "在模型頁面提出存取申請",
+      "step2": "於 Settings → Access Tokens 建立一組唯讀 token",
+      "step3": "把 token 貼到下方",
+      "openModelPage": "開啟模型頁面",
+      "tokenLabel": "HF token",
+      "save": "儲存 token",
+      "saving": "儲存中…",
+      "cancel": "取消",
+      "note": "加密儲存於這台主機，且僅用於下載。"
+    },
+    "tabs": {
+      "recipes": "配方",
+      "custom": "自訂"
+    },
+    "registerButton": "登錄模型",
+    "taskAll": "所有任務",
+    "taskOption": "{{task}}（{{count}}）",
+    "task": {
+      "text": "文字",
+      "multimodal": "多模態"
+    },
+    "clearFilters": "清除篩選",
+    "customEmpty": "尚未登錄自訂模型。可以登錄 HuggingFace／ModelScope 的 repo 或本機路徑。",
+    "deleteCustom": {
+      "eyebrow": "刪除自訂模型",
+      "title": "刪除 {{name}}？",
+      "body": "從目錄移除這筆條目。本機路徑的檔案不會被刪除，已下載的權重也會保留。",
+      "nameLabel": "輸入 {{name}} 以確認",
+      "confirm": "刪除",
+      "cancel": "取消",
+      "busy": "刪除中…"
+    },
+    "register": {
+      "title": "登錄自訂模型",
+      "subtitle": "加入配方沒有收錄的 HuggingFace／ModelScope repo，或本機的權重目錄。",
+      "source": "來源",
+      "sourceHf": "HuggingFace",
+      "sourceModelscope": "ModelScope",
+      "sourceLocal": "本機路徑",
+      "repoId": "Repo ID",
+      "repoIdPlaceholder": "owner/name",
+      "revision": "Revision（選填）",
+      "revisionPlaceholder": "main",
+      "localPath": "本機路徑",
+      "localPathPlaceholder": "/models/my-model",
+      "checkWeights": "檢查權重",
+      "check": {
+        "ok": "權重完整。",
+        "empty": "找不到 safetensors 權重。",
+        "incomplete": "缺少：{{files}}"
+      },
+      "name": "顯示名稱（選填）",
+      "contextLength": "Context 長度（選填）",
+      "vramReference": "VRAM 參考值 GB（選填）",
+      "vramHint": "只算權重、不含 KV cache；不確定就留空。",
+      "submit": "登錄",
+      "submitting": "登錄中…",
+      "cancel": "取消",
+      "duplicate": "這個模型已在目錄中。",
+      "openExisting": "查看"
+    }
+  },
+  "deploy": {
+    "loading": "載入中…",
+    "notFound": "找不到這個配方或變體。",
+    "back": "返回",
+    "title": "部署 {{name}}",
+    "cancelDeployment": "取消部署",
+    "resume": "繼續下載",
+    "startDeployment": "開始部署",
+    "modelReady": "模型已就緒。",
+    "success": {
+      "eyebrow": "部署執行中",
+      "headline": "{{model}} 已在埠號 {{port}} 上線",
+      "body": "可到 Playground 與它對話以確認輸出品質，或複製下方的 API 憑證，從你自己的程式呼叫它。",
+      "playground": "到 Playground 試用",
+      "deployments": "管理部署"
+    },
+    "redownload": {
+      "button": "重新下載",
+      "inUse": "仍有部署在使用：{{names}}。請先停止這些部署。",
+      "dialog": {
+        "eyebrow": "重新下載模型",
+        "title": "要重新下載 {{model}} 嗎？",
+        "body": "這會刪除磁碟上既有的模型檔案並重新下載一份。若下載到的模型看起來損毀，可以這樣做。",
+        "confirm": "刪除並重新下載",
+        "cancel": "取消"
+      }
+    },
+    "deleteDownload": {
+      "deleted": "已刪除下載的權重。",
+      "unregistered": "已解除本機模型登錄。",
+      "button": "刪除權重",
+      "unregister": "解除登錄",
+      "eyebrow": "刪除模型權重",
+      "title": "要刪除 {{model}} 嗎？",
+      "body": "這會從磁碟永久移除 {{size}} 的模型檔案。之後可以再下載。",
+      "bodyLocal": "這只會解除登錄這個本機路徑，{{path}} 下的檔案會留在磁碟上。",
+      "typeName": "請輸入 {{name}} 以確認。",
+      "typeNameAria": "模型 ID",
+      "confirm": "永久刪除",
+      "cancel": "取消",
+      "inUse": "仍有部署在使用：{{names}}。請先刪除這些部署。"
+    },
+    "recipe": {
+      "label": "配方"
+    },
+    "target": {
+      "label": "部署目標",
+      "gpu": "GPU {{indices}} · {{name}}",
+      "port": "埠號"
+    },
+    "vramCheck": {
+      "passed": "VRAM 檢查通過 · 需要 {{required}} GB / 可用 {{free}} GB",
+      "failed": "VRAM 檢查未通過 · 需要 {{required}} GB · 可用 {{free}} GB"
+    },
+    "maxLenWarning": "調高 max-model-len 會讓 KV cache 變大，佔用更多 VRAM。",
+    "maxModelLen": "--max-model-len",
+    "servedModelName": "--served-model-name",
+    "gpuMemoryUtilization": "--gpu-memory-utilization",
+    "extraArgs": "進階：自訂參數",
+    "argFlag": "vLLM 旗標",
+    "argValue": "旗標值",
+    "argFlagPlaceholder": "旗標（例如 --dtype）",
+    "argValuePlaceholder": "值",
+    "addArg": "新增參數",
+    "removeArg": "移除參數",
+    "managedFlagWarning": "這個旗標請用專屬欄位設定",
+    "duplicateFlagWarning": "旗標重複",
+    "image": {
+      "label": "vLLM 映像",
+      "defaultSuffix": "（預設）",
+      "pullSuffix": " · 部署時拉取",
+      "unlistedSuffix": "（不在清單中）"
+    },
+    "env": {
+      "label": "進階：環境變數",
+      "key": "變數名稱",
+      "value": "變數值",
+      "keyPlaceholder": "NAME",
+      "valuePlaceholder": "值",
+      "add": "新增變數",
+      "remove": "移除變數",
+      "invalidKey": "限大寫英文、數字與 _，且不可以數字開頭",
+      "reserved": "由 WebUI 設定，不可覆寫",
+      "duplicate": "變數重複"
+    },
+    "source": { "label": "模型來源", "hf": "HuggingFace", "modelscope": "ModelScope", "start": "開始下載",
+      "localDisk": "本機磁碟" },
+    "args": { "label": "VLLM 參數" },
+    "steps": {
+      "download": "模型下載",
+      "pull": "拉取映像",
+      "start": "啟動容器",
+      "health": "健康檢查",
+      "waiting": "等待中",
+      "inProgress": "進行中",
+      "done": "完成"
+    },
+    "download": {
+      "title": "模型下載",
+      "files": "檔案",
+      "moreDone": "另有 {{n}} 個已完成",
+      "moreQueued": "另有 {{n}} 個排隊中",
+      "note": "取消後已下載完的分片會保留在磁碟上——之後可繼續下載。",
+      "cancel": "取消下載",
+      "speed": "{{speed}}/s",
+      "speedEta": "{{speed}}/s · 剩餘 {{eta}}",
+      "duration": {
+        "hours": "{{h}} 小時 {{m}} 分",
+        "minutes": "{{m}} 分 {{s}} 秒",
+        "seconds": "{{s}} 秒"
+      },
+      "retrying": "連線不穩，重試中（第 {{attempt}} 次）",
+      "diskMissing": "磁碟上的模型檔案已遺失或不完整，請先重新下載再部署。",
+      "diskMissingLocal": "這個本機路徑下的模型檔案已遺失或不完整，請先補齊再部署。",
+      "queuePosition": "排隊中第 {{n}} 位",
+      "accessDenied": "以目前的權杖試讀檔案被站台拒絕。請到「設定 → 系統參數」設定 HuggingFace／ModelScope 權杖，或確認你有這個 repo 的存取權。"
+    },
+    "localPath": {
+      "title": "本機模型路徑",
+      "toggleToLocal": "改用本機路徑",
+      "toggleToDownload": "改為下載",
+      "placeholder": "/data/models/qwen3.5-4b/default",
+      "submit": "驗證並使用",
+      "validating": "驗證中…"
+    },
+    "diskError": {
+      "eyebrow": "磁碟空間不足",
+      "headline": "磁碟空間不足，無法下載這個模型",
+      "body": "這個模型約需 {{needed}} GB，但這台主機只剩 {{free}} GB 可用。請釋出空間，或改選檔案更小的量化版本。",
+      "action": "改選其他模型"
+    },
+    "log": {
+      "title": "容器日誌",
+      "streaming": "串流中",
+      "running": "執行中",
+      "failed": "失敗",
+      "stopping": "停止中",
+      "stopped": "已停止",
+      "empty": "等待容器輸出…",
+      "copy": "複製",
+      "copied": "已複製",
+      "download": "下載",
+      "resume": "恢復自動捲動"
+    },
+    "banner": {
+      "eyebrow": "部署失敗",
+      "viewLog": "查看完整日誌",
+      "retry": "重試",
+      "retryWithPort": "改用其他埠號重試",
+      "portPlaceholder": "8101",
+      "retryWithTimeout": "加長逾時後重試",
+      "timeoutMinutes": "啟動逾時（分鐘）",
+      "failureLog": "失敗日誌",
+      "failureLogAt": "擷取於 {{time}}",
+      "failureLogEmpty": "這次失敗沒有擷取到容器日誌。"
+    },
+    "startupTimeout": "啟動逾時（分鐘）",
+    "startupTimeoutPlaceholder": "預設",
+    "edit": {
+      "apply": "套用變更",
+      "noChanges": "尚無變更",
+      "dialog": {
+        "eyebrow": "套用變更",
+        "title": "要以新參數重建 {{model}} 嗎？",
+        "restartWarning": "這個部署正在執行。套用後會先停止容器、再以新參數重建，通過健康檢查前服務都無法使用。",
+        "rebuildNote": "容器會以新參數重建。",
+        "unset": "（預設）",
+        "confirm": "套用並重啟",
+        "cancel": "取消"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "儀表板",
+    "subtitle": "一眼掌握 GPU 使用率與已部署的服務",
+    "newDeployment": "新增部署",
+    "loading": "載入部署中…",
+    "error": "無法載入部署。",
+    "empty": {
+      "title": "目前沒有執行中的部署",
+      "body": "部署一個模型後，這裡就會顯示 GPU 與服務的指標。",
+      "cta": "瀏覽配方"
+    },
+    "gpu": {
+      "name": "GPU {{index}} · {{name}}",
+      "temp": "{{c}}°C",
+      "utilization": "使用率",
+      "utilizationValue": "{{pct}}%",
+      "vram": "VRAM",
+      "vramValue": "{{used}} / {{total}} GB",
+      "power": "功耗",
+      "deployments": "部署",
+      "openHistory": "查看 GPU {{index}} 歷史"
+    },
+    "summary": {
+      "label": "服務",
+      "running": "{{n}} 個執行中",
+      "stopped": "{{n}} 個已停止",
+      "failed": "{{n}} 個失敗",
+      "totalTps": "輸出 TPS",
+      "avgTtft": "平均 TTFT"
+    },
+    "section": "已部署的服務",
+    "table": {
+      "service": "服務",
+      "status": "狀態",
+      "gpu": "GPU",
+      "vram": "VRAM",
+      "port": "埠號",
+      "uptime": "運行時間",
+      "gpuValue": "GPU {{indices}}",
+      "vramValue": "{{used}} / {{allocated}} GB",
+      "vramHint": "實際使用／分配（gpu-memory-utilization × 指派卡總量）",
+      "portValue": ":{{port}}",
+      "open": "在部署頁開啟",
+      "tps": "TPS",
+      "ttft": "TTFT p95",
+      "queue": "排隊",
+      "kv": "KV cache",
+      "queueValue": "{{waiting}} / {{running}}"
+    },
+    "attention": {
+      "title": "需要注意",
+      "view": "查看",
+      "gpus": "GPU",
+      "vramFullDetail": "VRAM 已用 {{used}} / {{total}} GB，但卡上沒有部署",
+      "kind": {
+        "deploymentFailed": "部署失敗",
+        "gpuError": "GPU 偵測錯誤",
+        "gpuVramFull": "VRAM 滿載"
+      }
+    }
+  },
+  "deployments": {
+    "title": "部署",
+    "subtitle": "管理執行中的 vLLM 服務容器",
+    "count": "{{n}} 個部署",
+    "loading": "載入部署中…",
+    "error": "無法載入部署。",
+    "empty": {
+      "title": "還沒有任何部署",
+      "body": "從配方目錄部署你的第一個模型，即可開始使用。",
+      "cta": "瀏覽配方"
+    },
+    "card": {
+      "repo": "儲存庫",
+      "image": "映像",
+      "port": "埠號",
+      "stop": "停止",
+      "start": "啟動",
+      "retry": "重試",
+      "cancel": "取消",
+      "delete": "刪除",
+      "viewLogs": "查看日誌",
+      "hideLogs": "隱藏日誌",
+      "working": "處理中…",
+      "metrics": "監控",
+      "edit": "編輯參數",
+      "editRetry": "編輯後重試",
+      "smokePassed": "冒煙測試通過 · {{latency}} ms",
+      "smokeFailed": "冒煙測試失敗"
+    },
+    "api": {
+      "title": "API 存取",
+      "baseUrl": "BASE URL",
+      "model": "模型",
+      "key": "API 金鑰",
+      "copy": "複製",
+      "copied": "已複製",
+      "show": "顯示金鑰",
+      "hide": "隱藏金鑰",
+      "curl": "CURL",
+      "python": "PYTHON",
+      "regenerate": "重新產生金鑰",
+      "regenerateWarning": "重新產生金鑰會重建容器，服務將短暫無法使用。使用舊金鑰的用戶端會失效。",
+      "regenerateConfirm": "重新產生並重啟",
+      "cancel": "取消",
+      "aria": {
+        "copyBaseUrl": "複製 base URL",
+        "copyKey": "複製 API 金鑰",
+        "copyCurl": "複製 curl 範例",
+        "copyPython": "複製 Python 範例",
+        "copiedBaseUrl": "已複製 base URL",
+        "copiedKey": "已複製 API 金鑰",
+        "copiedCurl": "已複製 curl 範例",
+        "copiedPython": "已複製 Python 範例"
+      }
+    },
+    "delete": {
+      "eyebrow": "刪除部署",
+      "title": "要刪除 {{modelName}} 嗎？",
+      "body": "這會停止執行中的容器，並永久移除它的設定、日誌與 API 金鑰。模型檔案會保留在磁碟上——它們是與其他部署共用的。此操作無法復原。",
+      "detail": "運行時間 {{uptime}} · 埠號 {{port}}",
+      "detailNoUptime": "埠號 {{port}}",
+      "confirm": "刪除部署",
+      "cancel": "取消",
+      "typeName": "這個部署正在執行。請輸入 {{name}} 以確認。",
+      "typeNameAria": "部署名稱"
+    },
+    "detail": {
+      "back": "部署",
+      "loading": "正在載入部署…",
+      "error": "無法載入這個部署。",
+      "notFound": {
+        "title": "找不到這個部署",
+        "body": "它可能已被刪除。",
+        "cta": "回到部署清單"
+      },
+      "tabsLabel": "部署分頁",
+      "tabs": {
+        "overview": "概覽",
+        "params": "參數",
+        "logs": "日誌",
+        "metrics": "監控",
+        "api": "API 存取"
+      },
+      "fields": {
+        "repo": "儲存庫",
+        "port": "埠號",
+        "gpus": "GPU",
+        "image": "映像",
+        "uptime": "運行時間",
+        "startupTimeout": "啟動逾時",
+        "smoke": "冒煙測試",
+        "modelPath": "模型路徑"
+      },
+      "startupTimeoutValue": "{{minutes}} 分鐘",
+      "startupTimeoutDefault": "沿用全域設定",
+      "modelPathNone": "尚未下載",
+      "params": {
+        "overrides": "覆寫值",
+        "none": "沒有覆寫，全部沿用 recipe 預設值。",
+        "command": "啟動指令",
+        "commandNote": "傳給 {{image}} 的參數，依目前設定重組；API key 已遮罩。你與 recipe 都沒指定 --gpu-memory-utilization 時，會列出啟動當下依空閒顯存自動帶入的值；沒列出代表沿用 vLLM 預設值、容器還沒建立，或是升級前建立、尚未重建的部署。",
+        "commandUnavailable": "recipe 或 variant 已不在目錄中，無法重組啟動指令。",
+        "copyAria": "複製啟動指令"
+      },
+      "apiNotRunning": "部署執行中才能存取 API。",
+      "rollback": {
+        "body": "目前的參數與上次成功時不同。",
+        "action": "還原上次成功參數並重試",
+        "eyebrow": "回滾",
+        "title": "還原上次成功的參數？",
+        "intro": "部署會以上次成功時的參數重建：",
+        "key": "參數",
+        "current": "目前",
+        "lastGood": "上次成功",
+        "unset": "（未設定）",
+        "confirm": "還原並重試",
+        "cancel": "取消"
+      }
+    }
+  },
+  "metrics": {
+    "close": "關閉",
+    "loading": "載入監控資料中…",
+    "error": "無法載入監控資料。",
+    "noData": "尚無資料",
+    "retentionNote": "每 15 秒取樣一次，保留在記憶體 1 小時；伺服器重啟後歷史會清空。線段中斷代表該次取樣讀不到。",
+    "range": {
+      "label": "時間範圍",
+      "15m": "15 分",
+      "1h": "1 小時"
+    },
+    "deployment": {
+      "subtitle": "服務指標",
+      "throughput": "每秒 token 數",
+      "output": "輸出",
+      "input": "輸入",
+      "ttft": "首 token 延遲（TTFT）",
+      "e2e": "端到端延遲",
+      "requests": "請求數",
+      "running": "執行中",
+      "waiting": "排隊",
+      "kvCache": "KV cache 使用率"
+    },
+    "gpu": {
+      "used": "已用",
+      "temperature": "溫度",
+      "power": "功耗"
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "subtitle": "對執行中的部署測試生成結果",
+    "pickerLabel": "部署",
+    "error": "無法載入部署。",
+    "clear": "清除對話",
+    "stopped": "{{name}} 已停止。清除對話或改選其他部署即可繼續。",
+    "meta": {
+      "lastLatency": "上次 {{seconds}} 秒",
+      "tokens": "共 {{count}} tokens"
+    },
+    "empty": {
+      "title": "沒有執行中的部署",
+      "body": "請先啟動一個部署，再回來與它對話。",
+      "cta": "前往部署頁"
+    },
+    "input": {
+      "placeholder": "輸入訊息…（Shift+Enter 換行）",
+      "send": "送出",
+      "stop": "停止",
+      "attach": "附加圖片",
+      "noVision": "此部署不支援圖片",
+      "removeImage": "移除 {{name}}",
+      "imageRejected": {
+        "type": "只接受 PNG、JPEG 或 WebP",
+        "size": "每張圖片不可超過 5 MB",
+        "count": "每則最多 3 張圖片"
+      }
+    },
+    "chat": {
+      "streaming": "串流中 · {{speed}} token/s",
+      "ttft": "TTFT {{ms}} ms",
+      "rate": "{{speed}} token/s",
+      "tokens": "{{count}} tokens",
+      "seconds": "{{seconds}} 秒",
+      "thinking": "思考過程",
+      "thinkingNow": "思考中…",
+      "thoughtFor": "思考了 {{seconds}} 秒",
+      "reasoningCutOffContext": "模型思考時已用完 context，還沒給出答案。請清除對話或縮短提示後重試。",
+      "reasoningCutOff": "模型把 token 都用在思考上，還沒給出答案。請調高「最大 token 數」後重新送出。",
+      "answerCutOff": "答案寫到 token 上限而被截斷。請調高「最大 token 數」或清除對話後重新送出。",
+      "interrupted": "已中斷",
+      "stopped": "已停止",
+      "retry": "重試"
+    },
+    "params": {
+      "systemPrompt": "系統提示",
+      "promptChanged": "系統提示已變更。舊對話仍在脈絡中，建議清除對話。",
+      "temperature": "溫度",
+      "maxTokens": "最大 token 數",
+      "parameters": "參數",
+      "reset": "重設預設",
+      "customize": "自訂",
+      "modelDefault": "模型預設",
+      "topP": "Top P",
+      "stream": "串流輸出"
+    },
+    "switch": {
+      "title": "切換部署？",
+      "body": "切換到 {{name}} 會清除目前的對話。",
+      "confirm": "切換並清除",
+      "cancel": "取消"
+    }
+  },
+  "nav": {
+    "section": "管理",
+    "dashboard": "儀表板",
+    "recipes": "配方",
+    "deployments": "部署",
+    "playground": "Playground",
+    "benchmarks": "效能測試",
+    "logout": "登出",
+    "hostGpu": "主機 GPU"
+  },
+  "account": {
+    "menuLabel": "帳號選單",
+    "settings": "設定",
+    "about": "關於"
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "管理主控台存取權限與主機資訊",
+    "changePassword": "變更密碼",
+    "currentPasswordLabel": "目前密碼",
+    "newPasswordLabel": "新密碼",
+    "confirmLabel": "確認新密碼",
+    "submit": "儲存密碼",
+    "submitting": "儲存中…",
+    "success": "密碼已變更。",
+    "language": {
+      "title": "語言",
+      "description": "僅套用於這個瀏覽器。",
+      "en": "English",
+      "zh-TW": "繁體中文"
+    },
+    "logoutAll": {
+      "button": "登出所有裝置",
+      "description": "結束所有已登入的 session，包含目前這一個。",
+      "confirmTitle": "要登出所有裝置嗎？",
+      "confirmBody": "所有登入此主控台的瀏覽器（包含這一個）都會被登出，之後需要重新登入。",
+      "confirm": "全部登出",
+      "cancel": "取消"
+    },
+    "parameters": {
+      "title": "系統參數",
+      "description": "變更免重啟，套用於之後的部署與登入。",
+      "loadError": "無法載入系統參數。",
+      "default": "預設值：{{value}}",
+      "defaultEmpty": "預設值：（空）",
+      "secretHint": "加密儲存，只顯示遮罩。輸入新權杖即取代，清空欄位即移除。",
+      "readOnly": "唯讀——由環境變數設定",
+      "unsaved_one": "{{count}} 項未儲存",
+      "unsaved_other": "{{count}} 項未儲存",
+      "save": "儲存變更",
+      "cancel": "取消",
+      "leaveConfirm": "系統參數有未儲存的變更。確定要離開並捨棄嗎？",
+      "saved": "系統參數已儲存。",
+      "labels": {
+        "vllm_default_version": "預設 vLLM 版本",
+        "deploy_port_min": "部署埠範圍－最小值",
+        "deploy_port_max": "部署埠範圍－最大值",
+        "deploy_health_timeout_seconds": "健康檢查逾時（秒）",
+        "session_ttl_hours": "登入 session 期限（小時）",
+        "models_volume": "模型 volume",
+        "docker_network": "Docker 網路",
+        "hf_token": "HuggingFace 存取權杖",
+        "modelscope_token": "ModelScope 存取權杖"
+      }
+    }
+  },
+  "benchmarks": {
+    "title": "效能測試",
+    "subtitle": "以 GuideLLM 量測部署的吞吐量與延遲。",
+    "loading": "載入中…",
+    "error": "無法載入效能測試。",
+    "empty": {
+      "title": "沒有執行中的部署",
+      "body": "請先啟動一個部署，再回來測試它。",
+      "cta": "前往部署"
+    },
+    "new": {
+      "started": "效能測試已開始。",
+      "title": "新的效能測試",
+      "deploymentLabel": "部署",
+      "scenarioLabel": "情境",
+      "sweep": "並行度 {{levels}} · 每級 {{seconds}} 秒 · 約 {{minutes}} 分鐘",
+      "start": "開始測試",
+      "busy": "已有一輪效能測試在執行，請等它結束或先取消。"
+    },
+    "scenario": {
+      "chat": {
+        "title": "聊天",
+        "desc": "短提問、中等長度回覆。"
+      },
+      "rag": {
+        "title": "RAG 長上下文",
+        "desc": "長篇檢索內容、簡短回答。"
+      },
+      "longform": {
+        "title": "長文生成",
+        "desc": "短提示、長篇輸出。"
+      },
+      "lengths": "輸入 {{prompt}} / 輸出 {{output}} tokens"
+    },
+    "confirm": {
+      "eyebrow": "影響服務效能",
+      "title": "要測試 {{model}} 嗎？",
+      "body": "評測期間服務效能將受影響。GuideLLM 會對這個部署送出並行請求約 {{minutes}} 分鐘，其他使用者的回應會變慢。",
+      "confirm": "開始測試",
+      "cancel": "取消"
+    },
+    "status": {
+      "queued": "排隊中",
+      "running": "執行中",
+      "completed": "已完成",
+      "failed": "失敗",
+      "canceled": "已取消"
+    },
+    "progress": {
+      "level": "並行度 {{concurrency}}",
+      "pending": "等待中",
+      "running": "執行中 · {{elapsed}} / {{seconds}} 秒",
+      "done": "{{tps}} tok/s",
+      "cancel": "取消測試",
+      "noReport": "所有並行度跑完才會保存報告。"
+    },
+    "stopped": "測試已中止",
+    "report": {
+      "kpi": {
+        "throughput": "最高輸出吞吐量",
+        "ttft": "最低並行度的 TTFT p50",
+        "itl": "最低並行度的 ITL p50",
+        "success": "請求成功率"
+      },
+      "chart": {
+        "throughput": "輸出 tokens/s",
+        "ttft": "TTFT p95",
+        "itl": "ITL p95",
+        "success": "成功率"
+      },
+      "table": {
+        "concurrency": "並行度",
+        "requests": "請求數",
+        "success": "成功率",
+        "outputTps": "輸出 tok/s",
+        "rps": "請求/s",
+        "ttft": "TTFT p50 / p95",
+        "itl": "ITL p50 / p95",
+        "latency": "延遲 p50 / p95"
+      },
+      "environment": "{{gpu}} · {{image}} · GuideLLM {{version}}"
+    },
+    "history": {
+      "title": "歷史紀錄",
+      "empty": "還沒有效能測試。",
+      "delete": "刪除"
+    },
+    "delete": {
+      "eyebrow": "刪除效能測試",
+      "title": "要刪除這輪效能測試嗎？",
+      "body": "報告與所有數字都會永久移除。",
+      "confirm": "刪除",
+      "cancel": "取消"
+    }
+  }
+}

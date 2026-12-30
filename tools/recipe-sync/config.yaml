@@ -1,0 +1,3 @@
+# Upstream source. To upgrade, run uv run recipe-sync --refresh (it updates the commit below after a successful write), then review the diff and commit.
+repo: vllm-project/recipes
+commit: 320a88e7753f7905ec4257f36737e40a2d0e2aa2

@@ -1,0 +1,16 @@
+meta:
+  title: "No-Version"
+  provider: TestOrg
+  description: "synthetic fixture"
+  tasks: [text]
+
+model:
+  model_id: "TestOrg/No-Version"
+  architecture: dense
+  parameter_count: "7B"
+  context_length: 32768
+
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 16

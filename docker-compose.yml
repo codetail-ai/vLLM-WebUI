@@ -1,0 +1,30 @@
+services:
+  webui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      MODELS_DIR: /models
+      MODELS_VOLUME: vllm-webui-models
+      DOCKER_NETWORK: vllm-webui-net
+    volumes:
+      - webui-data:/data
+      - vllm-models:/models
+      - /var/run/docker.sock:/var/run/docker.sock
+    gpus: all
+    # NVML reports only processes in its own PID namespace. Without sharing the host namespace,
+    # the services table cannot measure the actual VRAM use of each deployment.
+    pid: host
+    restart: unless-stopped
+
+volumes:
+  webui-data:
+    name: vllm-webui-data
+  vllm-models:
+    name: vllm-webui-models
+
+networks:
+  default:
+    name: vllm-webui-net

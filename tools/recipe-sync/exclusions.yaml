@@ -1,0 +1,420 @@
+# Variants left out of the catalog. Regenerated on every run; do not edit by hand.
+# If a rule is wrong, fix src/recipe_sync/rules.py. Add variants they miss to exclude.yaml.
+commit: 320a88e7753f7905ec4257f36737e40a2d0e2aa2
+exclusions:
+- path: models/Google/diffusiongemma-26B-A4B-it.yaml
+  variant: default
+  repo_id: google/diffusiongemma-26B-A4B-it
+  reason: non_chat
+  evidence: 'keyword: diffusion'
+- path: models/Google/diffusiongemma-26B-A4B-it.yaml
+  variant: fp8
+  repo_id: RedHatAI/diffusiongemma-26B-A4B-it-FP8-dynamic
+  reason: non_chat
+  evidence: 'keyword: diffusion'
+- path: models/Google/diffusiongemma-26B-A4B-it.yaml
+  variant: nvfp4
+  repo_id: RedHatAI/diffusiongemma-26B-A4B-it-NVFP4
+  reason: non_chat
+  evidence: 'keyword: diffusion'
+- path: models/Google/diffusiongemma-26B-A4B-it.yaml
+  variant: nvidia_nvfp4
+  repo_id: nvidia/diffusiongemma-26B-A4B-it-NVFP4
+  reason: non_chat
+  evidence: 'keyword: diffusion'
+- path: models/Google/translategemma-27b-it.yaml
+  variant: default
+  repo_id: google/translategemma-27b-it
+  reason: non_chat
+  evidence: 'keyword: translate'
+- path: models/Google/translategemma-27b-it.yaml
+  variant: small_4b
+  repo_id: google/translategemma-4b-it
+  reason: non_chat
+  evidence: 'keyword: translate'
+- path: models/Google/translategemma-27b-it.yaml
+  variant: vllm_optimized
+  repo_id: Infomaniak-AI/vllm-translategemma-27b-it
+  reason: non_chat
+  evidence: 'keyword: translate'
+- path: models/LiquidAI/LFM2.5-1.2B-Base.yaml
+  variant: default
+  repo_id: LiquidAI/LFM2.5-1.2B-Base
+  reason: base_model
+  evidence: 'repo_id: LiquidAI/LFM2.5-1.2B-Base'
+- path: models/MiniMaxAI/MiniMax-M3.yaml
+  variant: default
+  repo_id: MiniMaxAI/MiniMax-M3
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/MiniMaxAI/MiniMax-M3.yaml
+  variant: mxfp4
+  repo_id: amd/MiniMax-M3-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi355x'
+- path: models/MiniMaxAI/MiniMax-M3.yaml
+  variant: mxfp8
+  repo_id: MiniMaxAI/MiniMax-M3-MXFP8
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/MiniMaxAI/MiniMax-M3.yaml
+  variant: nvfp4
+  repo_id: nvidia/MiniMax-M3-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/OpenMOSS-Team/MOSS-Transcribe-Diarize.yaml
+  variant: default
+  repo_id: OpenMOSS-Team/MOSS-Transcribe-Diarize
+  reason: non_chat
+  evidence: 'keyword: transcribe'
+- path: models/PaddlePaddle/PaddleOCR-VL-1.5.yaml
+  variant: default
+  repo_id: PaddlePaddle/PaddleOCR-VL-1.5
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/PaddlePaddle/PaddleOCR-VL-1.6.yaml
+  variant: default
+  repo_id: PaddlePaddle/PaddleOCR-VL-1.6
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/PaddlePaddle/PaddleOCR-VL.yaml
+  variant: default
+  repo_id: PaddlePaddle/PaddleOCR-VL
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/Qwen/Qwen2.5-32B.yaml
+  variant: default
+  repo_id: Qwen/Qwen2.5-32B
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as base (pretrained) language
+    model); the name has no -Base suffix, so the rules miss it
+- path: models/Qwen/Qwen2.5-32B.yaml
+  variant: fp8
+  repo_id: RedHatAI/Qwen2.5-32B-FP8-dynamic
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as base (pretrained) language
+    model); the name has no -Base suffix, so the rules miss it
+- path: models/Qwen/Qwen3-30B-A3B.yaml
+  variant: ascend_w8a8
+  repo_id: Eco-Tech/Qwen3-30B-A3B-w8a8
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_910c'
+- path: models/Qwen/Qwen3-ASR-1.7B.yaml
+  variant: default
+  repo_id: Qwen/Qwen3-ASR-1.7B
+  reason: non_chat
+  evidence: 'keyword: asr'
+- path: models/Qwen/Qwen3.5-397B-A17B.yaml
+  variant: amd_mxfp4
+  repo_id: amd/Qwen3.5-397B-A17B-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: arch:gfx950'
+- path: models/Qwen/Qwen3.5-397B-A17B.yaml
+  variant: ascend_w4a4_mxfp4
+  repo_id: Eco-Tech/Qwen3.5-397B-A17B-w4a4-mxfp4
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_950dt'
+- path: models/Qwen/Qwen3.5-397B-A17B.yaml
+  variant: ascend_w8a8_mtp
+  repo_id: Eco-Tech/Qwen3.5-397B-A17B-w8a8-mtp
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_950dt'
+- path: models/Qwen/Qwen3.6-27B.yaml
+  variant: ascend_w8a8
+  repo_id: Eco-Tech/Qwen3.6-27B-w8a8
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_910c'
+- path: models/Qwen/Qwen3.6-27B.yaml
+  variant: ascend_w8a8_mxfp8
+  repo_id: Eco-Tech/Qwen3.6-27B-w8a8-mxfp8
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_950dt'
+- path: models/Qwen/Qwen3.6-27B.yaml
+  variant: nvfp4
+  repo_id: nvidia/Qwen3.6-27B-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (variant)'
+- path: models/Qwen/Qwen3.8-2.4T-A95B.yaml
+  variant: default
+  repo_id: Qwen/Qwen3.8-2.4T-A95B
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/Qwen/Qwen3.8-2.4T-A95B.yaml
+  variant: fp8
+  repo_id: Qwen/Qwen3.8-2.4T-A95B-FP8
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/Qwen/Qwen3.8-2.4T-A95B.yaml
+  variant: mxfp4
+  repo_id: Inferact/Qwen3.8-2.4T-A95B-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi300x, mi325x, mi355x'
+- path: models/Qwen/Qwen3.8-2.4T-A95B.yaml
+  variant: nvfp4
+  repo_id: Inferact/Qwen3.8-2.4T-A95B-NVFP4
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/Qwen/Qwen3.8-2.4T-A95B.yaml
+  variant: nvfp4_reap25
+  repo_id: RedHatAI/Qwen3.8-2.4T-A95B-NVFP4-REAP-25
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/Qwen/Qwen3.8-27B.yaml
+  variant: ascend_w8a8
+  repo_id: Eco-Tech/Qwen3.8-27B-w8a8
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_950pr'
+- path: models/Qwen/Qwen3.8-Flash-Next.yaml
+  variant: bf16
+  repo_id: Qwen/Qwen3.8-Flash-Next
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/Qwen/Qwen3.8-Flash-Next.yaml
+  variant: default
+  repo_id: Inferact/Qwen3.8-Flash-Next-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/Qwen/Qwen3.8-Flash-Next.yaml
+  variant: fp8
+  repo_id: Qwen/Qwen3.8-Flash-Next-FP8
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/baidu/Unlimited-OCR.yaml
+  variant: default
+  repo_id: baidu/Unlimited-OCR
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/deepseek-ai/DeepSeek-OCR-2.yaml
+  variant: default
+  repo_id: deepseek-ai/DeepSeek-OCR-2
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/deepseek-ai/DeepSeek-OCR.yaml
+  variant: default
+  repo_id: deepseek-ai/DeepSeek-OCR
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/deepseek-ai/DeepSeek-R1.yaml
+  variant: mxfp4
+  repo_id: amd/DeepSeek-R1-0528-MXFP4-MTP-MoEFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi350x, mi355x'
+- path: models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp.yaml
+  variant: default
+  repo_id: deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/deepseek-ai/DeepSeek-V4-Flash.yaml
+  variant: ascend_w8a8
+  repo_id: Eco-Tech/DeepSeek-V4-Flash-w8a8-mtp
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_910c'
+- path: models/inclusionAI/Ling-3.0-flash-VL.yaml
+  variant: default
+  repo_id: inclusionAI/Ling-3.0-flash-VL
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/inclusionAI/Ling-3.0-flash-VL.yaml
+  variant: fp4
+  repo_id: inclusionAI/Ling-3.0-flash-VL-fp4
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/inclusionAI/Ling-3.0-flash-VL.yaml
+  variant: fp8
+  repo_id: inclusionAI/Ling-3.0-flash-VL-fp8
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/inclusionAI/Ling-3.0-flash-VL.yaml
+  variant: int4
+  repo_id: inclusionAI/Ling-3.0-flash-VL-int4
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/inclusionAI/Ling-3.1-flash.yaml
+  variant: default
+  repo_id: inclusionAI/Ling-3.1-flash
+  reason: nightly
+  evidence: 'min_vllm_version: nightly (model)'
+- path: models/meta-llama/Llama-3.1-8B.yaml
+  variant: default
+  repo_id: meta-llama/Llama-3.1-8B
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as dense base language model);
+    the name has no -Base suffix, so the rules miss it
+- path: models/meta-llama/Llama-3.1-8B.yaml
+  variant: w8a8_int8
+  repo_id: RedHatAI/Meta-Llama-3.1-8B-quantized.w8a8
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as dense base language model);
+    the name has no -Base suffix, so the rules miss it
+- path: models/meta-llama/Llama-3.2-1B.yaml
+  variant: default
+  repo_id: meta-llama/Llama-3.2-1B
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as dense pretrained language
+    model); the name has no -Base suffix, so the rules miss it
+- path: models/meta-models/Muse-Spark-Open-816B-A42B.yaml
+  variant: bf16
+  repo_id: meta-models/Muse-Spark-Open-816B-A42B
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/meta-models/Muse-Spark-Open-816B-A42B.yaml
+  variant: bf16_online_mxfp4
+  repo_id: meta-models/Muse-Spark-Open-816B-A42B
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi350x, mi355x'
+- path: models/meta-models/Muse-Spark-Open-816B-A42B.yaml
+  variant: default
+  repo_id: meta-models/Muse-Spark-Open-816B-A42B-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/meta-models/Muse-Spark-Open-816B-A42B.yaml
+  variant: mxfp4
+  repo_id: amd/Muse-Spark-Open-816B-A42B-Quark-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi350x, mi355x'
+- path: models/mistralai/Voxtral-Mini-4B-Realtime-2602.yaml
+  variant: default
+  repo_id: mistralai/Voxtral-Mini-4B-Realtime-2602
+  reason: non_chat
+  evidence: 'keyword: voxtral'
+- path: models/moonshotai/Kimi-K2.5.yaml
+  variant: mxfp4
+  repo_id: amd/Kimi-K2.5-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi355x'
+- path: models/moonshotai/Kimi-K3.yaml
+  variant: ascend_w4a8
+  repo_id: Eco-Tech/Kimi-K3-w4a8
+  reason: non_nvidia
+  evidence: 'supported_hardware: ascend_910c'
+- path: models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16.yaml
+  variant: base_bf16
+  repo_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16
+  reason: base_model
+  evidence: 'repo_id: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16'
+- path: models/nvidia/NVIDIA-Nemotron-Nano-9B-v2.yaml
+  variant: base
+  repo_id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base
+  reason: base_model
+  evidence: 'repo_id: nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base'
+- path: models/openai/gpt-oss-120b.yaml
+  variant: amd_fp8
+  repo_id: amd/gpt-oss-120b-w-mxfp4-a-fp8
+  reason: manual
+  evidence: AMD Quark MXFP4 weights, MI355X only; upstream does not set supported_hardware
+- path: models/openai/whisper-large-v3.yaml
+  variant: default
+  repo_id: openai/whisper-large-v3
+  reason: non_chat
+  evidence: 'keyword: whisper'
+- path: models/pfnet/plamo-3-nict-31b-base.yaml
+  variant: default
+  repo_id: pfnet/plamo-3-nict-31b-base
+  reason: base_model
+  evidence: 'repo_id: pfnet/plamo-3-nict-31b-base'
+- path: models/tencent/HunyuanOCR.yaml
+  variant: default
+  repo_id: tencent/HunyuanOCR
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/tencent/Hy4-preview.yaml
+  variant: default
+  repo_id: tencent/Hy4-preview
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/tencent/Hy4-preview.yaml
+  variant: fp8
+  repo_id: tencent/Hy4-preview-FP8
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling-Small.yaml
+  variant: bf16
+  repo_id: thinkingmachines/Inkling-Small
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling-Small.yaml
+  variant: default
+  repo_id: thinkingmachines/Inkling-Small-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling-Small.yaml
+  variant: fp8
+  repo_id: RedHatAI/Inkling-Small-FP8-dynamic
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling-Small.yaml
+  variant: mxfp4
+  repo_id: EmbeddedLLM/Inkling-Small-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi300x, mi325x, mi355x'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: bf16
+  repo_id: thinkingmachines/Inkling
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: default
+  repo_id: thinkingmachines/Inkling-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: fp8
+  repo_id: RedHatAI/Inkling-FP8-dynamic
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: mxfp4
+  repo_id: lightseekorg/Inkling-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi300x, mi325x, mi355x'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: redhat_fp8
+  repo_id: RedHatAI/Inkling-FP8-block
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/thinkingmachines/Inkling.yaml
+  variant: redhat_nvfp4
+  repo_id: RedHatAI/Inkling-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/zai-org/GLM-5.1.yaml
+  variant: mxfp4
+  repo_id: amd/GLM-5.1-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi355x'
+- path: models/zai-org/GLM-5.2.yaml
+  variant: mxfp4
+  repo_id: amd/GLM-5.2-MXFP4
+  reason: non_nvidia
+  evidence: 'supported_hardware: mi355x'
+- path: models/zai-org/GLM-5.3-Flash.yaml
+  variant: bf16
+  repo_id: zai-org/GLM-5.3-Flash-BF16
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/zai-org/GLM-5.3-Flash.yaml
+  variant: default
+  repo_id: zai-org/GLM-5.3-Flash
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/zai-org/GLM-5.3-Flash.yaml
+  variant: nvfp4
+  repo_id: RedHatAI/GLM-5.3-Flash-NVFP4
+  reason: nightly
+  evidence: 'nightly_required: true (model)'
+- path: models/zai-org/GLM-ASR-Nano-2512.yaml
+  variant: default
+  repo_id: zai-org/GLM-ASR-Nano-2512
+  reason: non_chat
+  evidence: 'keyword: asr'
+- path: models/zai-org/GLM-OCR.yaml
+  variant: default
+  repo_id: zai-org/GLM-OCR
+  reason: non_chat
+  evidence: 'keyword: ocr'
+- path: models/zai-org/glm-4-9b-hf.yaml
+  variant: default
+  repo_id: zai-org/glm-4-9b-hf
+  reason: manual
+  evidence: Pretrained base model (upstream describes it as dense base language model);
+    the name has no -Base suffix, so the rules miss it

@@ -1,0 +1,213 @@
+{
+  "errors": {
+    "auth": {
+      "unauthorized": "You must sign in first.",
+      "invalid_credentials": "Incorrect username or password.",
+      "invalid_password": "Incorrect password.",
+      "already_initialized": "Admin password is already set.",
+      "not_initialized": "Set the admin password first.",
+      "password_too_short": "Password must be at least 8 characters.",
+      "username_invalid": "Username must be 4–32 lowercase letters or numbers.",
+      "too_many_attempts": "Too many failed sign-in attempts. Wait a few minutes, then try again."
+    },
+    "recipes": {
+      "not_found": "Recipe not found.",
+      "custom": {
+        "in_use": "This custom model is still used by a deployment. Delete the deployment first."
+      }
+    },
+    "models": {
+      "not_found": "Download not found.",
+      "invalid_state": "This action isn't available for the current download state.",
+      "source_unavailable": "ModelScope isn't available for this variant. Use HuggingFace instead.",
+      "repo_not_found": "Couldn't find this model on the selected source.",
+      "hub_unreachable": "Couldn't get this model's details from the selected source. Check the network connection, then try again.",
+      "gated": "This model requires a HuggingFace access token.",
+      "in_use": "This model is still used by a deployment. Delete the deployment first.",
+      "variant_not_found": "Unknown variant for this recipe.",
+      "local": {
+        "missing_files": "Required files were not found at this path (config.json and at least one weights file)."
+      }
+    },
+    "deployments": {
+      "not_found": "Deployment not found.",
+      "invalid_state": "The deployment is not in a state that allows this action.",
+      "variant_not_found": "Unknown variant for this recipe.",
+      "stop_failed": "Couldn't stop the container. Check that Docker is running, then try again.",
+      "start_failed": "Couldn't start the container. Check that Docker is running, then try again.",
+      "delete_failed": "Couldn't remove the container, so the deployment was kept. Try again.",
+      "regenerate_failed": "Couldn't rebuild the container. Try again.",
+      "override_invalid": "One of the engine arguments is invalid — control flags and managed parameters can't be set in custom args."
+    },
+    "playground": {
+      "deployment_not_running": "This deployment is not running anymore. Pick a running deployment and try again.",
+      "upstream_rejected": "The model server rejected this request. Clear the conversation or remove images, then try again.",
+      "upstream_unreachable": "Couldn't reach the model server. Check the deployment, then try again."
+    },
+    "settings": {
+      "invalid": "Some values are invalid. Nothing was saved.",
+      "invalid_format": "Use a vLLM version number such as 0.25.0.",
+      "not_integer": "Enter a whole number.",
+      "out_of_range": "Must be between {{min}} and {{max}}.",
+      "port_range_excludes_deployments": "Existing deployments use ports {{ports}}; keep them inside the range.",
+      "port_range_inverted": "The port range minimum must be lower than the maximum.",
+      "read_only": "This value is read-only.",
+      "unknown_key": "Unknown setting."
+    },
+    "timeout": "The server didn't respond in time. Check that it's running, then try again.",
+    "unknown": "Something went wrong. Please try again.",
+    "validation": {
+      "required_fields": "Username and password are required.",
+      "password_mismatch": "Passwords do not match.",
+      "positive_integer": "Enter a whole number greater than 0.",
+      "ratio": "Enter a number greater than 0 and no more than 1."
+    },
+    "benchmarks": {
+      "busy": "Another benchmark is already running. Wait for it to finish or cancel it first.",
+      "context_exceeded": "This scenario's prompt and output don't fit the deployment's max model length. Pick a shorter scenario or raise max_model_len.",
+      "deployment_not_running": "This deployment isn't running. Start it, then run the benchmark.",
+      "docker_unavailable": "Couldn't reach Docker. Check that it's running, then try again.",
+      "invalid_state": "This benchmark can't do that right now. Refresh and try again.",
+      "not_found": "This benchmark no longer exists."
+    }
+  },
+  "hardware": {
+    "no_gpu": {
+      "driver_missing": "NVIDIA driver or NVML library not found.",
+      "nvml_error": "GPU query failed with an NVML error."
+    }
+  },
+  "recipes": {
+    "incompatible": {
+      "vram": "Weights need about {{required_gb}} GB VRAM (KV cache not included), {{available_gb}} GB available"
+    }
+  },
+  "deploy": {
+    "download": {
+      "status": {
+        "pending": "Queued",
+        "downloading": "Downloading",
+        "awaiting_token": "Awaiting token",
+        "completed": "Complete",
+        "failed": "Failed",
+        "canceled": "Canceled"
+      },
+      "failReason": {
+        "access_denied": "The model host refused the download (401/403/404). Check the repo ID and your token's access.",
+        "disk_full": "Not enough disk space to continue the download.",
+        "disk_unwritable": "The models directory can't be written to (read-only or permission denied).",
+        "network_interrupted": "The download was interrupted by a network error.",
+        "stalled": "The download made no progress for too long and was stopped. Check the network, then resume."
+      }
+    },
+    "errors": {
+      "vram_insufficient": {
+        "headline": "Not enough free VRAM to deploy this model",
+        "body": "This recipe needs {{required_gb}} GB of VRAM; only {{free_gb}} GB is currently free. Stop another deployment to free up memory, or choose a smaller model.",
+        "body_runtime": "The GPU ran out of memory while loading the model. Free up VRAM or choose a smaller model."
+      },
+      "port_conflict": {
+        "headline": "Port {{port}} is already in use",
+        "headline_range": "No free port available",
+        "body": "Another process on this host is already listening on port {{port}}. Choose a different port or stop the conflicting process.",
+        "body_range": "Every port between {{range_min}} and {{range_max}} is taken. Stop another deployment or enter a port manually.",
+        "body_owned": "Deployment {{occupied_by}} is already using port {{port}}. Choose a different port, or stop that deployment first."
+      },
+      "container_name_conflict": {
+        "headline": "A container named {{name}} already exists",
+        "body": "Another deployment is already using the container name {{name}}. Stop or delete it before deploying this model again.",
+        "body_owned": "Deployment {{occupied_by}} is already using the container name {{name}}. Stop or delete it before deploying this model again."
+      },
+      "model_files_missing": {
+        "headline": "Model files are missing on disk",
+        "body": "The model files for this deployment can't be found. Download the model again, then retry."
+      },
+      "image_pull_failed": {
+        "headline": "Couldn't pull the vLLM image",
+        "body": "Pulling {{tag}} failed. Check the network connection and that the image tag exists, then retry."
+      },
+      "container_exited": {
+        "headline": "vLLM exited unexpectedly",
+        "body": "The container stopped with exit code {{exit_code}} before becoming healthy. Check the log for details."
+      },
+      "runtime_oom": {
+        "headline": "The GPU ran out of memory at runtime",
+        "body": "The container was killed by an out-of-memory condition. Lower --max-model-len or choose a smaller model, then start it again."
+      },
+      "runtime_exit": {
+        "headline": "vLLM stopped unexpectedly",
+        "body": "The container exited unexpectedly (exit code {{exit_code}}). Check the logs for details.",
+        "body_missing": "The container for this deployment no longer exists. Retry to redeploy it, or delete the deployment.",
+        "body_unresponsive": "The container is still running but stopped responding to health checks. Check the logs, then restart or redeploy it."
+      },
+      "health_timeout": {
+        "headline": "Health check timed out",
+        "body": "vLLM didn't become healthy within {{timeout_seconds}} seconds. If this model just loads slowly, raise DEPLOY_HEALTH_TIMEOUT_SECONDS and retry.",
+        "body_loading": "vLLM was still loading when the {{timeout_minutes}}-minute startup timeout ran out — its log was still moving. Increase the startup timeout and retry.",
+        "body_stalled": "vLLM didn't become healthy within {{timeout_minutes}} minutes, and its log had stopped moving well before that, so it looks stuck. Check the failure log below before retrying."
+      },
+      "docker_unavailable": {
+        "headline": "Can't reach the Docker daemon",
+        "body": "The console needs Docker to check which ports and container names are in use. Make sure the Docker daemon is running, then retry."
+      },
+      "kv_cache_insufficient": {
+        "headline": "max-model-len doesn't fit in the KV cache",
+        "body": "The free VRAM can't hold a KV cache for the configured max-model-len. Lower --max-model-len or raise --gpu-memory-utilization, then retry.",
+        "body_suggested": "max-model-len is {{max_model_len}}, but the free VRAM only fits about {{suggested_max_model_len}} tokens of KV cache. Lower --max-model-len to {{suggested_max_model_len}} or less, or raise --gpu-memory-utilization, then retry."
+      },
+      "architecture_unsupported": {
+        "headline": "This vLLM version doesn't support the model",
+        "body": "vLLM doesn't recognize the architecture {{architecture}}. Use a newer vLLM image or choose a different model."
+      },
+      "unknown_argument": {
+        "headline": "vLLM rejected an unknown argument",
+        "body": "vLLM doesn't recognize {{args}}. Remove or fix it in the custom args, then retry."
+      },
+      "model_access_denied": {
+        "headline": "Access to the model was denied",
+        "body": "vLLM hit a 401/403 or gated-repo error while loading the model. Make sure the model files are fully downloaded, or that your HuggingFace token has access to this repo, then retry."
+      },
+      "cuda_driver_insufficient": {
+        "headline": "The NVIDIA driver is too old for this vLLM image",
+        "body": "The image needs a newer CUDA driver than this host has. Update the NVIDIA driver, or use an older vLLM image."
+      },
+      "smoke_failed": {
+        "headline": "Smoke test failed",
+        "body": "vLLM passed its health check, but a test chat request failed (HTTP {{status_code}}): {{body}}",
+        "body_no_response": "vLLM passed its health check, but a test chat request got no response: {{body}}"
+      }
+    },
+    "warnings": {
+      "image_not_local": "Image {{tag}} is not on this machine yet; it will be pulled when you deploy (this can take a while).",
+      "vram_over_free": "GPU {{gpu}}: this utilization reserves {{need_gb}} GB but only {{free_gb}} GB is free, so vLLM will refuse to start. Try {{suggested}} or lower."
+    }
+  },
+  "deployments": {
+    "status": {
+      "pending": "Pending",
+      "pulling_image": "Pulling image",
+      "starting_container": "Starting",
+      "checking_health": "Health check",
+      "running": "Running",
+      "stopping": "Stopping",
+      "stopped": "Stopped",
+      "failed": "Failed"
+    }
+  },
+  "flags": {
+    "dtype": "Model weight precision",
+    "quantization": "Quantization method",
+    "kv_cache_dtype": "KV cache precision",
+    "enforce_eager": "Disable CUDA graph",
+    "tensor_parallel_size": "Tensor parallelism across GPUs",
+    "max_num_seqs": "Max concurrent sequences"
+  },
+  "benchmarks": {
+    "abort": {
+      "target_changed": "The deployment restarted, stopped or had its settings changed during the run, so the numbers were discarded.",
+      "load_generator_failed": "The GuideLLM load generator failed or its output couldn't be read.",
+      "user_aborted": "Canceled. No results were kept.",
+      "interrupted": "The WebUI backend restarted during the run, so the run was stopped."
+    }
+  }
+}

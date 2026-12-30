@@ -1,0 +1,7 @@
+hardware_profiles:
+  h100: {brand: NVIDIA}
+  b200: {brand: NVIDIA}
+  mi355x: {brand: AMD}
+  tpu_v6e: {brand: Google}
+  xeon6: {brand: Intel}
+  arc_pro_b60: {brand: Intel}

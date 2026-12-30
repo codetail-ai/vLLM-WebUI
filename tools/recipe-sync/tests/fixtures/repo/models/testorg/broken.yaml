@@ -1,0 +1,13 @@
+meta:
+  title: "Broken Test"
+  slug: "broken-test"
+  provider: "TestOrg"
+  description: "synthetic fixture: no model block, so normalization must report an error with a clear path"
+  tasks:
+    - text
+
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 2
+    description: "BF16"

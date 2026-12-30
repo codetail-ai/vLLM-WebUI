@@ -1,0 +1,32 @@
+meta:
+  title: "HW-Mixed"
+  provider: TestOrg
+  description: "synthetic fixture"
+  tasks: [text]
+
+model:
+  model_id: "TestOrg/HW-Mixed"
+  architecture: dense
+  parameter_count: "7B"
+  context_length: 32768
+  min_vllm_version: "0.17.0"
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 16
+  mi355x_only:
+    precision: bf16
+    vram_minimum_gb: 16
+    supported_hardware: [mi355x]
+  intel_only:
+    precision: bf16
+    vram_minimum_gb: 16
+    supported_hardware: [xeon6, arc_pro_b60]
+  sm_arch:
+    precision: bf16
+    vram_minimum_gb: 16
+    supported_hardware: ["arch:sm100", mi355x]
+  unknown_hw:
+    precision: bf16
+    vram_minimum_gb: 16
+    supported_hardware: [mystery_npu]

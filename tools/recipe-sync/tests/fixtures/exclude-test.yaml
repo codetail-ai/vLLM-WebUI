@@ -1,0 +1,4 @@
+exclude:
+  - path: models/meta-llama/Llama-3.1-8B-Instruct.yaml
+    variant: nvidia_fp8
+    reason: "fixture: manual exclusion"

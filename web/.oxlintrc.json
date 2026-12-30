@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  },
+  "overrides": [
+    {
+      "files": ["src/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": ["**/ui/**"],
+            "$comment": "core must not depend on layout (src/ui). This rule cannot catch coupling through strings (an errorKey pointing to the ui namespace); core/i18n/errorKeyCoverage.test.ts covers that."
+          }
+        ]
+      }
+    }
+  ]
+}

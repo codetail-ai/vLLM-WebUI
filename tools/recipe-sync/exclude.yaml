@@ -1,0 +1,14 @@
+# Manual exclusion list for variants that the tools/recipe-sync inclusion rules miss.
+# Without variant, the whole recipe is excluded. If upstream removes the file or variant, sync exits non-zero as a reminder to clean up.
+exclude:
+  - path: models/openai/gpt-oss-120b.yaml
+    variant: amd_fp8
+    reason: AMD Quark MXFP4 weights, MI355X only; upstream does not set supported_hardware
+  - path: models/meta-llama/Llama-3.1-8B.yaml
+    reason: Pretrained base model (upstream describes it as dense base language model); the name has no -Base suffix, so the rules miss it
+  - path: models/meta-llama/Llama-3.2-1B.yaml
+    reason: Pretrained base model (upstream describes it as dense pretrained language model); the name has no -Base suffix, so the rules miss it
+  - path: models/Qwen/Qwen2.5-32B.yaml
+    reason: Pretrained base model (upstream describes it as base (pretrained) language model); the name has no -Base suffix, so the rules miss it
+  - path: models/zai-org/glm-4-9b-hf.yaml
+    reason: Pretrained base model (upstream describes it as dense base language model); the name has no -Base suffix, so the rules miss it

@@ -1,0 +1,26 @@
+meta:
+  title: "Embedder Test"
+  slug: "embedder-test"
+  provider: "TestOrg"
+  description: "synthetic fixture: the rules must exclude the embedding task"
+  difficulty: beginner
+  tasks:
+    - embedding
+
+model:
+  model_id: "TestOrg/Embedder-Test"
+  min_vllm_version: "0.17.0"
+  architecture: dense
+  parameter_count: "0.5B"
+  active_parameters: "0.5B"
+  context_length: 8192
+  base_args: []
+  base_env: {}
+
+features: {}
+
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 2
+    description: "BF16"

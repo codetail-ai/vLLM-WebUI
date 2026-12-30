@@ -1,0 +1,40 @@
+meta:
+  title: "Version-Mix"
+  provider: TestOrg
+  description: "synthetic fixture"
+  tasks: [text]
+
+model:
+  model_id: "TestOrg/Version-Mix"
+  architecture: dense
+  parameter_count: "7B"
+  context_length: 32768
+  min_vllm_version: "0.17.0"
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 16
+  newer:
+    model_id: "TestOrg/Version-Mix-FP4"
+    precision: nvfp4
+    vram_minimum_gb: 8
+    min_vllm_version: "0.19.1"
+    extra_env:
+      VLLM_USE_FLASHINFER_MOE_FP4: "1"
+  nightly_v:
+    precision: bf16
+    vram_minimum_gb: 16
+    min_vllm_version: nightly
+  rc:
+    precision: bf16
+    vram_minimum_gb: 16
+    min_vllm_version: "0.18.0rc1"
+  floaty:
+    precision: bf16
+    vram_minimum_gb: 16
+    min_vllm_version: 0.18
+  bad_env:
+    precision: bf16
+    vram_minimum_gb: 16
+    extra_env:
+      FOO: 1

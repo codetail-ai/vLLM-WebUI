@@ -1,0 +1,16 @@
+meta:
+  title: "Test-7B-Base"
+  provider: TestOrg
+  description: "synthetic fixture"
+  tasks: [text]
+
+model:
+  model_id: "TestOrg/Test-7B-Base"
+  architecture: dense
+  parameter_count: "7B"
+  context_length: 32768
+  min_vllm_version: "0.17.0"
+variants:
+  default:
+    precision: bf16
+    vram_minimum_gb: 16
