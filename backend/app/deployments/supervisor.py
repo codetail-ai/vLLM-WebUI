@@ -387,14 +387,16 @@ class DeploymentSupervisor:
                 return False
             exit_code = getattr(exc, "exit_code", None)
             state["status"] = DeploymentStatus.FAILED
-            tail = await asyncio.to_thread(docker_ops.tail_logs, self._cli, self._container_id)
-            key, params = errors.classify_container_failure(exit_code, tail, self._port)
+            crash_log = await self._capture_failure_log(skip_restarted_run=True)
+            key, params = errors.classify_container_failure(
+                exit_code, crash_log or "", self._port
+            )
             with suppress(Exception):  # noqa: BLE001
                 await asyncio.to_thread(
                     docker_ops.stop_container, self._cli, self._container_id,
                     self._settings.deploy_stop_timeout_seconds,
                 )
-            await self._fail(key, params)
+            await self._fail(key, params, crash_log)
             return False
         finally:
             pump.cancel()
@@ -486,7 +488,10 @@ class DeploymentSupervisor:
             DeploymentStatus.RUNNING, evt.exit_code, oom
         )
         failure = (
-            {"failure_log": await self._capture_failure_log(), "failed_at": int(time.time())}
+            {
+                "failure_log": await self._capture_failure_log(skip_restarted_run=True),
+                "failed_at": int(time.time()),
+            }
             if status == DeploymentStatus.FAILED else {}
         )
         self._update(
@@ -682,12 +687,13 @@ class DeploymentSupervisor:
         }
         return result, error
 
-    async def _capture_failure_log(self) -> str | None:
+    async def _capture_failure_log(self, *, skip_restarted_run: bool = False) -> str | None:
         if self._cli is None or not self._container_id:
             return None
         try:
             tail = await asyncio.to_thread(
-                docker_ops.tail_logs, self._cli, self._container_id, lines=FAILURE_LOG_LINES
+                docker_ops.tail_logs, self._cli, self._container_id, lines=FAILURE_LOG_LINES,
+                skip_restarted_run=skip_restarted_run,
             )
         except Exception:  # noqa: BLE001
             return None
@@ -804,11 +810,13 @@ class DeploymentSupervisor:
             row.updated_at = int(time.time())
             db.commit()
 
-    async def _fail(self, key: str, params: dict) -> None:
+    async def _fail(self, key: str, params: dict, failure_log: str | None = None) -> None:
+        if failure_log is None:
+            failure_log = await self._capture_failure_log()
         self._update(
             status=DeploymentStatus.FAILED, error_key=key,
             error_params=json.dumps(params), started_at=None,
-            failure_log=await self._capture_failure_log(), failed_at=int(time.time()),
+            failure_log=failure_log, failed_at=int(time.time()),
         )
         await streams.publish(
             self.deployment_id, streams.event(DeploymentStatus.FAILED, key, params)

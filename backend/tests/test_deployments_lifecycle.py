@@ -318,7 +318,7 @@ def test_health_phase_failure_stops_auto_restarting_container(make_app, monkeypa
     )
     stopped: list = []
     monkeypatch.setattr(docker_ops, "make_client", lambda: object())
-    monkeypatch.setattr(docker_ops, "tail_logs", lambda cli, cid: "boom")
+    monkeypatch.setattr(docker_ops, "tail_logs", lambda cli, cid, lines, **kwargs: "boom")
     monkeypatch.setattr(
         docker_ops, "stop_container",
         lambda cli, cid, timeout: stopped.append(cid),

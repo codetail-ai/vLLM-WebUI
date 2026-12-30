@@ -959,9 +959,11 @@ def test_health_timeout_reports_per_deployment_timeout(make_app, monkeypatch):
     assert (params["timeout_seconds"], params["timeout_minutes"]) == (120, 2)
 
 
-def _crash_in_health(app, dep_id, monkeypatch, tail):
+def _crash_in_health(app, dep_id, monkeypatch, tail, stopped=None):
     async def scenario():
-        _patch_docker(monkeypatch, state=(docker_ops.ContainerState.RUNNING, None))
+        _patch_docker(
+            monkeypatch, state=(docker_ops.ContainerState.RUNNING, None), stopped=stopped
+        )
         monkeypatch.setattr(docker_ops, "open_log_stream", lambda cli, cid: iter([]))
         monkeypatch.setattr(docker_ops, "tail_logs", tail)
 
@@ -982,7 +984,7 @@ def test_failure_saves_stripped_masked_log_tail(make_app, monkeypatch):
     dep_id = _seed_row(app, status=DeploymentStatus.CHECKING_HEALTH)
     requested: list = []
 
-    def _tail(cli, cid, lines=80):
+    def _tail(cli, cid, lines, **kwargs):
         requested.append(lines)
         return "\x1b[1;31mERROR\x1b[0m key=sk-test boom\n"
 
@@ -994,11 +996,56 @@ def test_failure_saves_stripped_masked_log_tail(make_app, monkeypatch):
     assert supervisor.FAILURE_LOG_LINES in requested
 
 
+def test_failure_log_and_error_come_from_the_crash_not_the_automatic_restart(
+    make_app, monkeypatch
+):
+    app = make_app()
+    dep_id = _seed_row(app, status=DeploymentStatus.CHECKING_HEALTH)
+    stopped: list = []
+
+    def _tail(cli, cid, lines, skip_restarted_run=False):
+        if stopped or not skip_restarted_run:
+            return "loading weights again\n"
+        return "error: unrecognized arguments: --bogus\n"
+
+    _crash_in_health(app, dep_id, monkeypatch, _tail, stopped=stopped)
+    row = _row(app, dep_id)
+    assert stopped == ["cid-1"]
+    assert row.failure_log == "error: unrecognized arguments: --bogus\n"
+    assert row.error_key == errors.UNKNOWN_ARGUMENT
+
+
+def test_restart_loop_failure_log_leaves_out_the_restarted_run(make_app, monkeypatch):
+    app = make_app()
+    dep_id = _seed_row(app, status=DeploymentStatus.RUNNING)
+
+    async def scenario():
+        _patch_docker(
+            monkeypatch, state=(docker_ops.ContainerState.RUNNING, None),
+            restarts=0, restarts_after=supervisor.MAX_AUTO_RESTARTS + 1,
+        )
+        monkeypatch.setattr(
+            docker_ops, "tail_logs",
+            lambda cli, cid, lines, skip_restarted_run=False: (
+                "segfault" if skip_restarted_run else "loading weights again"
+            ),
+        )
+        monkeypatch.setattr(
+            supervisor.DeploymentSupervisor, "_probe_health", lambda self: _async_true()
+        )
+        sup = await _spawn_running(app, dep_id)
+        sup.send(supervisor.DieEvent("cid-1", 139))
+        await _wait_task_done(sup)
+
+    asyncio.run(scenario())
+    assert _row(app, dep_id).failure_log == "segfault"
+
+
 def test_failure_log_is_none_when_logs_unavailable(make_app, monkeypatch):
     app = make_app()
     dep_id = _seed_row(app, status=DeploymentStatus.CHECKING_HEALTH)
 
-    def _boom(cli, cid, lines=80):
+    def _boom(cli, cid, lines, **kwargs):
         if lines == supervisor.FAILURE_LOG_LINES:
             raise RuntimeError("container gone")
         return "boom"
@@ -1012,7 +1059,7 @@ def test_failure_log_is_none_when_logs_unavailable(make_app, monkeypatch):
 def test_failure_log_survives_leaving_failed(make_app, monkeypatch):
     app = make_app()
     dep_id = _seed_row(app, status=DeploymentStatus.CHECKING_HEALTH)
-    _crash_in_health(app, dep_id, monkeypatch, lambda cli, cid, lines=80: "last failure\n")
+    _crash_in_health(app, dep_id, monkeypatch, lambda cli, cid, lines, **kwargs: "last failure\n")
     failed = _row(app, dep_id)
     assert failed.status == DeploymentStatus.FAILED
     assert failed.failure_log == "last failure\n"
@@ -1046,7 +1093,7 @@ def test_runtime_die_saves_failure_log(make_app, monkeypatch):
 
     async def scenario():
         _patch_docker(monkeypatch)
-        monkeypatch.setattr(docker_ops, "tail_logs", lambda cli, cid, lines=80: "segfault")
+        monkeypatch.setattr(docker_ops, "tail_logs", lambda cli, cid, lines, **kwargs: "segfault")
         monkeypatch.setattr(
             supervisor.DeploymentSupervisor, "_probe_health", lambda self: _async_true()
         )
@@ -1435,7 +1482,7 @@ class _Recovery:
         patch(docker_ops, "container_oom_killed", lambda cli, cid: self.oom)
         patch(docker_ops, "container_ip", lambda cli, cid: "10.0.0.2")
         patch(docker_ops, "container_started_at", lambda cli, cid: "2026-01-02T03:04:05Z")
-        patch(docker_ops, "tail_logs", lambda cli, cid, lines=80: "log tail")
+        patch(docker_ops, "tail_logs", lambda cli, cid, lines, **kwargs: "log tail")
         patch(docker_ops, "stop_and_remove", lambda cli, cid: self.removed.append(cid))
         patch(docker_ops, "remove_container", lambda cli, cid: self.removed.append(cid))
         patch(docker_ops, "open_log_stream", lambda cli, cid: iter([]))
@@ -1581,7 +1628,7 @@ def test_container_restarting_while_waiting_fails_with_the_log_diagnosis(make_ap
     recovery = _Recovery(app, monkeypatch)
     recovery.patch()
     monkeypatch.setattr(
-        docker_ops, "tail_logs", lambda cli, cid, lines=80: "torch: CUDA out of memory"
+        docker_ops, "tail_logs", lambda cli, cid, lines, **kwargs: "torch: CUDA out of memory"
     )
 
     async def scenario():
