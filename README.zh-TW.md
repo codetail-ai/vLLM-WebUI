@@ -12,6 +12,8 @@
 vLLM-WebUI 把一台 GPU 主機變成自助式的 LLM serving 平台：從 vLLM 官方 Recipe 目錄挑模型、下載權重，
 在瀏覽器裡開出 OpenAI-compatible endpoint。所有東西都跑在你自己的硬體上。
 
+![儀表板：GPU 使用狀況與執行中的 Qwen3.8-27B 部署](.github/images/dashboard.zh-TW.png)
+
 > **狀態：** v0.1.0。1.0 之前，API 與資料庫 schema 可能在 minor 版本間變動。
 
 ## 功能

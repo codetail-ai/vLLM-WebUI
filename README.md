@@ -13,6 +13,8 @@ vLLM-WebUI turns a GPU host into a self-service LLM serving platform. Pick a mod
 official vLLM Recipes catalog, download the weights, and launch an OpenAI-compatible endpoint
 from your browser. Everything runs on your own hardware.
 
+![Dashboard showing GPU usage and a running Qwen3.8-27B deployment](.github/images/dashboard.png)
+
 > **Status:** v0.1.0. The API and database schema can change between minor versions until 1.0.
 
 ## Features
