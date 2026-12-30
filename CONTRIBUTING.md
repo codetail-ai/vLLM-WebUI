@@ -37,7 +37,8 @@ The project follows [Semantic Versioning](https://semver.org/). To release versi
    [vLLM version check](#vllm-version-check).
 2. Set `version` in `backend/pyproject.toml` and `web/package.json` to `X.Y.Z`.
 3. Update the lock files: run `uv lock` in `backend/` and `npm install` in `web/`.
-4. Commit, then tag the commit `vX.Y.Z`.
+4. Update the version in the **Status** line of `README.md` and `README.zh-TW.md`.
+5. Commit, then tag the commit `vX.Y.Z`.
 
 ### vLLM version check
 
@@ -95,7 +96,8 @@ By contributing, you agree that your contributions are licensed under the
 1. 若上次發版後改過預設 vLLM 版本或 recipe 目錄，先執行 [vLLM 版本檢查](#vllm-版本檢查)。
 2. 把 `backend/pyproject.toml` 與 `web/package.json` 的 `version` 改成 `X.Y.Z`。
 3. 更新 lock 檔：在 `backend/` 執行 `uv lock`，在 `web/` 執行 `npm install`。
-4. commit 後，在該 commit 打上 `vX.Y.Z` tag。
+4. 更新 `README.md` 與 `README.zh-TW.md` 中「狀態」（Status）那一行的版本號。
+5. commit 後，在該 commit 打上 `vX.Y.Z` tag。
 
 ### vLLM 版本檢查
 
