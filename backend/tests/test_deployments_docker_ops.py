@@ -149,6 +149,36 @@ def test_container_lifecycle_roundtrip(
     docker_ops.stop_and_remove(docker_client, cid)
 
 
+def test_tail_logs_can_leave_out_the_run_docker_started_after_a_crash(
+    docker_client, stub_image, clean_containers
+):
+    script = (
+        "if [ -f /tmp/crashed ]; then echo second run; sleep 60; fi; "
+        "touch /tmp/crashed; echo root cause; exit 1"
+    )
+    container = docker_client.containers.run(
+        stub_image, entrypoint=["sh", "-c", script], detach=True,
+        labels={"managed-by": TEST_MANAGED_LABEL},
+        restart_policy={"Name": "unless-stopped"},
+    )
+    deadline = time.monotonic() + 20
+    while "second run" not in docker_ops.tail_logs(docker_client, container.id, lines=200):
+        assert time.monotonic() < deadline
+        time.sleep(0.1)
+
+    crashed = docker_ops.tail_logs(
+        docker_client, container.id, lines=200, skip_restarted_run=True
+    )
+    assert crashed == "root cause\n"
+
+    container.kill()
+    container.wait()
+    stopped = docker_ops.tail_logs(
+        docker_client, container.id, lines=200, skip_restarted_run=True
+    )
+    assert "second run" in stopped
+
+
 def test_container_restart_count_missing_container_is_zero(docker_client):
     assert docker_ops.container_restart_count(docker_client, "vllm-webui-missing-cid") == 0
 

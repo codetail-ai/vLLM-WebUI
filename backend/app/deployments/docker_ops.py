@@ -221,9 +221,20 @@ def iter_log_entries(stream) -> Iterator[tuple[int, str]]:
         yield ts, buffer.decode(errors="replace")
 
 
-def tail_logs(cli: docker.DockerClient, container_id: str, lines: int = 80) -> str:
+def tail_logs(
+    cli: docker.DockerClient, container_id: str, lines: int, *, skip_restarted_run: bool = False
+) -> str:
     with suppress(docker.errors.NotFound):
-        return cli.containers.get(container_id).logs(tail=lines).decode(errors="replace")
+        container = cli.containers.get(container_id)
+        state = container.attrs["State"]
+        until = None
+        if (
+            skip_restarted_run
+            and state["Status"] == ContainerState.RUNNING
+            and container.attrs.get("RestartCount", 0) > 0
+        ):
+            until = datetime.fromisoformat(state["StartedAt"]).timestamp()
+        return container.logs(tail=lines, until=until).decode(errors="replace")
     return ""
 
 
