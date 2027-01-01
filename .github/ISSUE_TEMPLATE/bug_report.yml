@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a problem with vLLM-WebUI
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click '...'
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: vLLM-WebUI version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, GPU model and VRAM, Docker version, vLLM image version if relevant.
+      placeholder: Ubuntu 24.04, RTX 4090 24GB, Docker 27.x
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste relevant logs (remove API keys and other secrets) or attach screenshots.
+      render: shell

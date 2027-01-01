@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/codetail-ai/vLLM-WebUI/discussions
+    about: Ask usage questions and share ideas in Discussions.
+  - name: Security issues
+    url: https://github.com/codetail-ai/vLLM-WebUI/blob/main/SECURITY.md
+    about: Report security problems privately as described in SECURITY.md.
