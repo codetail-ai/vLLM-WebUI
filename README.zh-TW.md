@@ -173,6 +173,11 @@ docker build -f docker/Dockerfile . && docker build docker/stub-vllm
 
 歡迎提出 issue 與 pull request，請見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## 聯絡方式
+
+商務合作請來信 [hello@codetail-ai.dev](mailto:hello@codetail-ai.dev)。問題回報與功能建議請開
+[issue](https://github.com/codetail-ai/vLLM-WebUI/issues)；安全問題請依 [SECURITY.md](SECURITY.md) 私下回報。
+
 ## 授權
 
 [Apache License 2.0](LICENSE)。Recipe 目錄取自
