@@ -188,6 +188,12 @@ environment.
 
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Contact
+
+For business inquiries, email [hello@codetail-ai.dev](mailto:hello@codetail-ai.dev). For bugs and
+feature requests, open an [issue](https://github.com/codetail-ai/vLLM-WebUI/issues). Report security
+problems as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [Apache License 2.0](LICENSE). The recipe catalog is derived from
