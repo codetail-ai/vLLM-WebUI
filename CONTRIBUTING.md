@@ -13,6 +13,10 @@ Thanks for your interest. Issues and pull requests are welcome.
 
 ## Pull requests
 
+- All changes to `main` go through a PR, including those from maintainers.
+- A PR needs passing CI and one maintainer's approval. The project owner can merge their own PRs
+  without approval.
+- PRs are squash-merged, so each PR becomes one commit on `main`.
 - Keep each PR to one change. Don't reformat or refactor unrelated code.
 - Add or update tests for the behavior you change. A bug fix comes with a test that fails
   without the fix.
@@ -38,7 +42,7 @@ The project follows [Semantic Versioning](https://semver.org/). To release versi
 2. Set `version` in `backend/pyproject.toml` and `web/package.json` to `X.Y.Z`.
 3. Update the lock files: run `uv lock` in `backend/` and `npm install` in `web/`.
 4. Update the version in the **Status** line of `README.md` and `README.zh-TW.md`.
-5. Commit, then tag the commit `vX.Y.Z`.
+5. Merge these changes through a PR, then tag the resulting commit on `main` as `vX.Y.Z`.
 
 ### vLLM version check
 
@@ -75,6 +79,9 @@ By contributing, you agree that your contributions are licensed under the
 
 ## Pull request
 
+- `main` 的所有變更都要透過 PR，維護者也一樣。
+- PR 需要 CI 通過，並由一位維護者核准。專案擁有者合併自己的 PR 時不需要核准。
+- PR 以 squash 方式合併，每個 PR 在 `main` 上會是一個 commit。
 - 一個 PR 只做一件事，不順手重排或重構無關的程式碼。
 - 改了行為就要新增或更新測試；修 bug 要附一個修正前會失敗的測試。
 - 確認 [CI 會跑的檢查](README.zh-TW.md#測試)都通過。
@@ -97,7 +104,7 @@ By contributing, you agree that your contributions are licensed under the
 2. 把 `backend/pyproject.toml` 與 `web/package.json` 的 `version` 改成 `X.Y.Z`。
 3. 更新 lock 檔：在 `backend/` 執行 `uv lock`，在 `web/` 執行 `npm install`。
 4. 更新 `README.md` 與 `README.zh-TW.md` 中「狀態」（Status）那一行的版本號。
-5. commit 後，在該 commit 打上 `vX.Y.Z` tag。
+5. 透過 PR 合併這些變更，再於 `main` 上合併產生的 commit 打上 `vX.Y.Z` tag。
 
 ### vLLM 版本檢查
 
